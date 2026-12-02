@@ -8,7 +8,6 @@ import com.willfp.talismans.libreforge.SlotTypeTalisman
 import com.willfp.talismans.talismans.TalismanTag
 import com.willfp.talismans.talismans.Talismans
 import com.willfp.talismans.talismans.util.BlockPlaceListener
-import com.willfp.talismans.talismans.util.DiscoverRecipeListener
 import com.willfp.talismans.talismans.util.TalismanChecks
 import org.bukkit.entity.Player
 import org.bukkit.event.Listener
@@ -84,7 +83,6 @@ class TalismansPlugin : EcoPlugin() {
     override fun loadListeners(): List<Listener> {
         return listOf(
             BlockPlaceListener,
-            DiscoverRecipeListener,
             TalismanBag
         )
     }
@@ -95,10 +93,13 @@ class TalismansPlugin : EcoPlugin() {
         )
     }
 
+    override val discoversRecipes: Boolean
+        get() = configYml.getBool("crafting.discover")
+
     override fun getCustomCharts() = listOf(
         EcoMetricsChart.SingleLine("total_talismans") { Talismans.values().size },
         EcoMetricsChart.SimplePie("discover_recipes") {
-            if (configYml.getBool("crafting.discover")) "enabled" else "disabled"
+            if (discoversRecipes) "enabled" else "disabled"
         },
         EcoMetricsChart.SimplePie("read_inventory") {
             if (configYml.getBool("read-inventory")) "enabled" else "disabled"
