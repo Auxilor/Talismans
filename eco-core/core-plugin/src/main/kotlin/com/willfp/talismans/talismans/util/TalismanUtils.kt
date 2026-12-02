@@ -5,6 +5,7 @@ import org.bukkit.Material
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 import org.bukkit.persistence.PersistentDataType
+import wiki.ecohub.core.platform.highestNumericalPermission
 import wiki.ecohub.game.item.fast
 import java.util.concurrent.ConcurrentHashMap
 
@@ -38,7 +39,7 @@ object TalismanUtils {
             return configLimit
         }
 
-        val highest = player.getNumericalPermission("talismans.limit", -1.0).toInt()
+        val highest = player.highestNumericalPermission("talismans.limit", -1.0).toInt()
         return if (highest < 0) {
             10000
         } else {

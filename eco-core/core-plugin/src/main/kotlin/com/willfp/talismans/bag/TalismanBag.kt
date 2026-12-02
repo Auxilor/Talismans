@@ -2,7 +2,6 @@ package com.willfp.talismans.bag
 
 import com.willfp.talismans.plugin
 import com.willfp.talismans.talismans.util.TalismanChecks
-import com.willfp.talismans.talismans.util.getNumericalPermission
 import org.bukkit.Bukkit
 import org.bukkit.Material
 import org.bukkit.OfflinePlayer
@@ -11,6 +10,7 @@ import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.event.player.PlayerQuitEvent
 import org.bukkit.inventory.ItemStack
+import wiki.ecohub.core.platform.highestNumericalPermission
 import wiki.ecohub.data.PersistentDataKey
 import wiki.ecohub.data.PersistentDataKeyType
 import wiki.ecohub.game.drop.DropQueue
@@ -78,7 +78,7 @@ object TalismanBag : Listener {
                 return configSize
             }
 
-            val highest = this.getNumericalPermission("talismans.bagsize", -1.0).toInt()
+            val highest = this.highestNumericalPermission("talismans.bagsize", -1.0).toInt()
             return if (highest < 0) {
                 UNLIMITED_BAG_SIZE
             } else {
