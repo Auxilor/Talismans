@@ -31,7 +31,7 @@ internal fun CommandBuilder<CommandSender>.giveCommand() = subcommand(
         val receiver = Bukkit.getPlayer(receiverName) ?: fail("invalid-player")
         val talisman = Talismans.getByID(talismanName) ?: fail("invalid-talisman")
 
-        receiver.runOwned {
+        receiver.runOwned(plugin) {
             sender.sendMessage(
                 plugin.langYml.getMessage("give-success")
                     .replace(oldValue = "%talisman%", newValue = talisman.name.formatEco())
