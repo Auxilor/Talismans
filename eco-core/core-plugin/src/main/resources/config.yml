@@ -20,7 +20,7 @@ bag:
   blocked-item:
     item: black_stained_glass_pane
     name: "&cYour talisman bag is not big enough!"
-  blocked-item-lore: [ ]
+    lore: [ ]
   size: 0 # Set to 0 to use permission-based bag size instead
 
   # A close button. Bag slots move around it, so the bag keeps its full size.
@@ -50,7 +50,7 @@ bag:
     max-item:
       item: barrier
       name: "&cYour bag is at its largest size"
-    max-lore: [ ]
+      lore: [ ]
     location:
       row: 1
       column: 9

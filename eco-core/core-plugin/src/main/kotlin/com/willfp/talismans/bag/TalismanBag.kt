@@ -120,8 +120,7 @@ object TalismanBag : Listener {
             0
         )
 
-        emptyItem = plugin.configYml.getSubsection("bag.blocked-item")
-            .getConfigItem(lore = plugin.configYml.getStrings("bag.blocked-item-lore"))
+        emptyItem = plugin.configYml.getSubsection("bag.blocked-item").getConfigItem()
 
         val customSlots = plugin.configYml.getSubsections("bag.custom-slots")
             .map { ConfigSlot(it) to it.getSlotLocations() }

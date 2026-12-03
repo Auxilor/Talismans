@@ -21,7 +21,7 @@ class BagUpgrade(private val config: Config) {
 
     private val maxItem = config.getSubsectionOrNull("max-item")
 
-    private val maxLore = config.getStringsOrNull("max-lore") ?: lore
+    private val maxLore = maxItem?.getStringsOrNull("lore") ?: lore
 
     private val priceConfig = config.getSubsectionOrNull("price")
 
