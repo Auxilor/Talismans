@@ -36,8 +36,7 @@ configs:
   config:
     bag:
       title: "Borsa dei talismani"
-      blocked-item:
-        name: "&cLa tua borsa dei talismani non è abbastanza grande!"
+      blocked-item: "black_stained_glass_pane name:\"&cLa tua borsa dei talismani non è abbastanza grande!\""
       close:
         name: "&cChiudi"
       upgrade:
@@ -48,5 +47,4 @@ configs:
           - "&fPrezzo: %price%"
           - ""
           - "&eClicca per comprare!"
-        max-item:
-          name: "&cLa tua borsa è alla dimensione massima"
+        max-item: "barrier name:\"&cLa tua borsa è alla dimensione massima\""

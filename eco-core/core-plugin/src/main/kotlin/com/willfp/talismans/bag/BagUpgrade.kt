@@ -21,6 +21,8 @@ class BagUpgrade(private val config: Config) {
 
     private val lore = config.getStrings("lore")
 
+    private val maxItem = config.getStringOrNull("max-item")
+
     private val maxLore = config.getStringsOrNull("max-lore") ?: lore
 
     private val priceConfig = config.getSubsectionOrNull("price")
@@ -43,13 +45,10 @@ class BagUpgrade(private val config: Config) {
                 .formatEco(player, formatPlaceholders = true)
         }
 
-        return if (maxed) maxItem(lines) else config.getConfigItem(lore = lines)
-    }
+        if (maxed && maxItem != null) {
+            return ItemStackBuilder(Items.lookup(maxItem)).addLoreLines(lines).build()
+        }
 
-    private fun maxItem(lines: List<String>): ItemStack {
-        config.getSubsectionOrNull("max-item")?.let { return it.getConfigItem(lore = lines) }
-
-        val lookup = config.getStringOrNull("max-item") ?: return config.getConfigItem(lore = lines)
-        return ItemStackBuilder(Items.lookup(lookup)).addLoreLines(lines).build()
+        return config.getConfigItem(lore = lines)
     }
 }

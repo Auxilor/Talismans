@@ -17,9 +17,7 @@ prevent-talisman-shulker-place: false # If shulker boxes holding talismans shoul
 
 bag:
   title: "Talisman Bag"
-  blocked-item:
-    item: black_stained_glass_pane
-    name: "&cYour talisman bag is not big enough!"
+  blocked-item: black_stained_glass_pane name:"&cYour talisman bag is not big enough!"
   blocked-item-lore: [ ]
   size: 0 # Set to 0 to use permission-based bag size instead
 
@@ -47,9 +45,7 @@ bag:
       - ""
       - "&eClick to buy!"
     # The item shown when the bag is at its largest size.
-    max-item:
-      item: barrier
-      name: "&cYour bag is at its largest size"
+    max-item: barrier name:"&cYour bag is at its largest size"
     max-lore: [ ]
     location:
       row: 1

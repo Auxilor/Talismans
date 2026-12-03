@@ -36,8 +36,7 @@ configs:
   config:
     bag:
       title: "Tılsım Çantası"
-      blocked-item:
-        name: "&cTılsım çantan yeterince büyük değil!"
+      blocked-item: "black_stained_glass_pane name:\"&cTılsım çantan yeterince büyük değil!\""
       close:
         name: "&cKapat"
       upgrade:
@@ -48,5 +47,4 @@ configs:
           - "&fFiyat: %price%"
           - ""
           - "&eSatın almak için tıkla!"
-        max-item:
-          name: "&cÇantan en büyük boyutunda"
+        max-item: "barrier name:\"&cÇantan en büyük boyutunda\""
