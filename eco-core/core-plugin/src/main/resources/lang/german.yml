@@ -1,0 +1,50 @@
+# German text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&6&lTalismans&r &8» &r"
+  no-permission: "&cDazu hast du keine Berechtigung!"
+  not-player: "&cDieser Befehl kann nur von einem Spieler ausgeführt werden"
+  invalid-command: "&cUnbekannter Unterbefehl!"
+  reloaded: "In %time%ms neu geladen! %count% Talismane geladen."
+
+  needs-player: "&cDu musst einen Spieler angeben"
+  invalid-player: "&cUngültiger Spieler!"
+  needs-talisman: "&cDu musst einen Talisman angeben"
+  invalid-talisman: "&cUngültiger Talisman!"
+  invalid-amount: "&cUngültige Anzahl!"
+  invalid-level: "&cDiese Stufe existiert nicht!"
+  give-success: "&a%talisman%&r gegeben an &a%recipient%"
+  needs-action: "&cDu musst add, set oder remove angeben"
+  bagslots-success: "Gekaufte Taschenplätze von &a%player%&r gesetzt auf &a%slots%"
+  bag-upgrade-success: "Deine Talismantasche hat jetzt &a%size%&r Plätze!"
+  bag-upgrade-cannot-afford: "&cDas kannst du dir nicht leisten! Es kostet %price%&c."
+  bag-upgrade-max: "&cDeine Talismantasche hat bereits ihre maximale Größe!"
+
+configs:
+  config:
+    bag:
+      title: "Talismantasche"
+      blocked-item: "black_stained_glass_pane name:\"&cDeine Talismantasche ist nicht groß genug!\""
+      close:
+        item: "barrier name:\"&cSchließen\""
+      upgrade:
+        item: "emerald name:\"&aTaschenplatz kaufen\""
+        lore:
+          - ""
+          - "&fGröße: &a%size%&f/&a%max_size%"
+          - "&fPreis: %price%"
+          - ""
+          - "&eKlicke zum Kaufen!"
+        max-item: "barrier name:\"&cDeine Tasche hat ihre maximale Größe\""

@@ -1,0 +1,50 @@
+# Russian text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&6&lTalismans&r &8» &r"
+  no-permission: "&cУ тебя нет прав на это!"
+  not-player: "&cЭту команду может выполнить только игрок"
+  invalid-command: "&cНеизвестная подкоманда!"
+  reloaded: "Перезагружено за %time%мс! Загружено талисманов: %count%."
+
+  needs-player: "&cУкажи игрока"
+  invalid-player: "&cНеверный игрок!"
+  needs-talisman: "&cУкажи талисман"
+  invalid-talisman: "&cНеверный талисман!"
+  invalid-amount: "&cНеверное количество!"
+  invalid-level: "&cТакого уровня не существует!"
+  give-success: "&a%talisman%&r выдан игроку &a%recipient%"
+  needs-action: "&cУкажи add, set или remove"
+  bagslots-success: "Купленные слоты сумки игрока &a%player%&r установлены на &a%slots%"
+  bag-upgrade-success: "В твоей сумке талисманов теперь &a%size%&r слотов!"
+  bag-upgrade-cannot-afford: "&cТебе это не по карману! Стоимость: %price%&c."
+  bag-upgrade-max: "&cТвоя сумка талисманов уже максимального размера!"
+
+configs:
+  config:
+    bag:
+      title: "Сумка талисманов"
+      blocked-item: "black_stained_glass_pane name:\"&cТвоя сумка талисманов недостаточно большая!\""
+      close:
+        item: "barrier name:\"&cЗакрыть\""
+      upgrade:
+        item: "emerald name:\"&aКупить слот сумки\""
+        lore:
+          - ""
+          - "&fРазмер: &a%size%&f/&a%max_size%"
+          - "&fЦена: %price%"
+          - ""
+          - "&eНажми, чтобы купить!"
+        max-item: "barrier name:\"&cТвоя сумка максимального размера\""

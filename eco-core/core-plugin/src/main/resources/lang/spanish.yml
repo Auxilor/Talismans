@@ -1,0 +1,50 @@
+# Spanish text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&6&lTalismans&r &8» &r"
+  no-permission: "&c¡No tienes permiso para hacer esto!"
+  not-player: "&cEste comando solo puede usarlo un jugador"
+  invalid-command: "&c¡Subcomando desconocido!"
+  reloaded: "¡Recargado en %time%ms! %count% talismanes cargados."
+
+  needs-player: "&cDebes indicar un jugador"
+  invalid-player: "&c¡Jugador no válido!"
+  needs-talisman: "&cDebes indicar un talismán"
+  invalid-talisman: "&c¡Talismán no válido!"
+  invalid-amount: "&c¡Cantidad no válida!"
+  invalid-level: "&c¡Ese nivel no existe!"
+  give-success: "Has dado &a%talisman%&r a &a%recipient%"
+  needs-action: "&cDebes indicar add, set o remove"
+  bagslots-success: "Espacios de bolsa comprados de &a%player%&r fijados en &a%slots%"
+  bag-upgrade-success: "¡Tu bolsa de talismanes ahora tiene &a%size%&r espacios!"
+  bag-upgrade-cannot-afford: "&c¡No puedes permitírtelo! Cuesta %price%&c."
+  bag-upgrade-max: "&c¡Tu bolsa de talismanes ya tiene el tamaño máximo!"
+
+configs:
+  config:
+    bag:
+      title: "Bolsa de talismanes"
+      blocked-item: "black_stained_glass_pane name:\"&c¡Tu bolsa de talismanes no es lo bastante grande!\""
+      close:
+        item: "barrier name:\"&cCerrar\""
+      upgrade:
+        item: "emerald name:\"&aComprar un espacio\""
+        lore:
+          - ""
+          - "&fTamaño: &a%size%&f/&a%max_size%"
+          - "&fPrecio: %price%"
+          - ""
+          - "&e¡Haz clic para comprar!"
+        max-item: "barrier name:\"&cTu bolsa ya tiene el tamaño máximo\""

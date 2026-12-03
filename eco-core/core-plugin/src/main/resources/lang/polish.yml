@@ -1,0 +1,50 @@
+# Polish text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&6&lTalismans&r &8» &r"
+  no-permission: "&cNie masz uprawnień, aby to zrobić!"
+  not-player: "&cTej komendy może użyć tylko gracz"
+  invalid-command: "&cNieznana podkomenda!"
+  reloaded: "Przeładowano w %time%ms! Załadowano talizmany: %count%."
+
+  needs-player: "&cMusisz podać gracza"
+  invalid-player: "&cNieprawidłowy gracz!"
+  needs-talisman: "&cMusisz podać talizman"
+  invalid-talisman: "&cNieprawidłowy talizman!"
+  invalid-amount: "&cNieprawidłowa ilość!"
+  invalid-level: "&cTen poziom nie istnieje!"
+  give-success: "Dano &a%talisman%&r graczowi &a%recipient%"
+  needs-action: "&cMusisz podać add, set lub remove"
+  bagslots-success: "Ustawiono kupione miejsca w torbie gracza &a%player%&r na &a%slots%"
+  bag-upgrade-success: "Twoja torba na talizmany ma teraz &a%size%&r miejsc!"
+  bag-upgrade-cannot-afford: "&cNie stać cię na to! Kosztuje %price%&c."
+  bag-upgrade-max: "&cTwoja torba na talizmany ma już maksymalny rozmiar!"
+
+configs:
+  config:
+    bag:
+      title: "Torba na talizmany"
+      blocked-item: "black_stained_glass_pane name:\"&cTwoja torba na talizmany jest za mała!\""
+      close:
+        item: "barrier name:\"&cZamknij\""
+      upgrade:
+        item: "emerald name:\"&aKup miejsce w torbie\""
+        lore:
+          - ""
+          - "&fRozmiar: &a%size%&f/&a%max_size%"
+          - "&fCena: %price%"
+          - ""
+          - "&eKliknij, aby kupić!"
+        max-item: "barrier name:\"&cTwoja torba ma maksymalny rozmiar\""
