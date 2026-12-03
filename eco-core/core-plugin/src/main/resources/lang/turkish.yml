@@ -1,0 +1,52 @@
+# Turkish text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&6&lTalismans&r &8» &r"
+  no-permission: "&cBunu yapmaya iznin yok!"
+  not-player: "&cBu komut yalnızca bir oyuncu tarafından kullanılabilir"
+  invalid-command: "&cBilinmeyen alt komut!"
+  reloaded: "%time%ms içinde yeniden yüklendi! %count% tılsım yüklendi."
+
+  needs-player: "&cBir oyuncu belirtmelisin"
+  invalid-player: "&cGeçersiz oyuncu!"
+  needs-talisman: "&cBir tılsım belirtmelisin"
+  invalid-talisman: "&cGeçersiz tılsım!"
+  invalid-amount: "&cGeçersiz miktar!"
+  invalid-level: "&cBu seviye mevcut değil!"
+  give-success: "&a%talisman%&r verildi: &a%recipient%"
+  needs-action: "&cadd, set veya remove belirtmelisin"
+  bagslots-success: "&a%player%&r adlı oyuncunun satın aldığı çanta yuvaları ayarlandı: &a%slots%"
+  bag-upgrade-success: "Tılsım çantan artık &a%size%&r yuvaya sahip!"
+  bag-upgrade-cannot-afford: "&cBunu karşılayamazsın! Fiyatı %price%&c."
+  bag-upgrade-max: "&cTılsım çantan zaten en büyük boyutunda!"
+
+configs:
+  config:
+    bag:
+      title: "Tılsım Çantası"
+      blocked-item:
+        name: "&cTılsım çantan yeterince büyük değil!"
+      close:
+        name: "&cKapat"
+      upgrade:
+        name: "&aÇanta yuvası satın al"
+        lore:
+          - ""
+          - "&fBoyut: &a%size%&f/&a%max_size%"
+          - "&fFiyat: %price%"
+          - ""
+          - "&eSatın almak için tıkla!"
+        max-item:
+          name: "&cÇantan en büyük boyutunda"

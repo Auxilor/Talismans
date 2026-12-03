@@ -1,32 +1,33 @@
 package com.willfp.talismans
 
-import com.willfp.eco.core.bstats.EcoMetricsChart
-import com.willfp.eco.core.command.impl.PluginCommand
-import com.willfp.eco.core.display.DisplayModule
-import com.willfp.eco.core.items.Items
-import com.willfp.libreforge.conditions.Conditions
-import com.willfp.libreforge.loader.LibreforgePlugin
-import com.willfp.libreforge.loader.configs.ConfigCategory
-import com.willfp.libreforge.registerSpecificHolderProvider
-import com.willfp.libreforge.registerSpecificRefreshFunction
-import com.willfp.libreforge.slot.SlotTypes
+import com.willfp.talismans.talismans.util.holdsTalisman
+import org.bukkit.event.EventPriority
+import wiki.ecohub.game.block.guard.preventPlacing
 import com.willfp.talismans.bag.TalismanBag
-import com.willfp.talismans.command.CommandTalismans
+import com.willfp.talismans.command.talismansCommand
 import com.willfp.talismans.display.TalismanDisplay
 import com.willfp.talismans.libreforge.ConditionHasTalisman
 import com.willfp.talismans.libreforge.SlotTypeTalisman
 import com.willfp.talismans.talismans.TalismanTag
 import com.willfp.talismans.talismans.Talismans
-import com.willfp.talismans.talismans.util.BlockPlaceListener
-import com.willfp.talismans.talismans.util.DiscoverRecipeListener
 import com.willfp.talismans.talismans.util.TalismanChecks
 import org.bukkit.entity.Player
 import org.bukkit.event.Listener
+import wiki.ecohub.config.category.NativeConfigCategory
+import wiki.ecohub.core.command.EcoCommand
+import wiki.ecohub.core.plugin.EcoPlugin
+import wiki.ecohub.game.item.Items
+import wiki.ecohub.provider.metrics.EcoMetricsChart
+import wiki.ecohub.rules.condition.Conditions
+import wiki.ecohub.rules.holder.registerSpecificHolderProvider
+import wiki.ecohub.rules.holder.registerSpecificRefreshFunction
+import wiki.ecohub.rules.holder.slot.SlotTypes
+import wiki.ecohub.ui.display.DisplayModule
 
 internal lateinit var plugin: TalismansPlugin
     private set
 
-class TalismansPlugin : LibreforgePlugin() {
+class TalismansPlugin : EcoPlugin() {
     init {
         plugin = this
 
@@ -62,6 +63,11 @@ class TalismansPlugin : LibreforgePlugin() {
         registerSpecificRefreshFunction<Player> {
             TalismanChecks.clearCache(it)
         }
+
+        preventPlacing(EventPriority.LOW) { item ->
+            TalismanChecks.getTalismanOnItem(item) != null ||
+                configYml.getBool("prevent-talisman-shulker-place") && item.holdsTalisman()
+        }
     }
 
     override fun handleReload() {
@@ -69,22 +75,20 @@ class TalismansPlugin : LibreforgePlugin() {
         TalismanChecks.reload()
     }
 
-    override fun loadConfigCategories(): List<ConfigCategory> {
+    override fun loadConfigCategories(): List<NativeConfigCategory> {
         return listOf(
             Talismans
         )
     }
 
-    override fun loadPluginCommands(): List<PluginCommand> {
+    override fun loadPluginCommands(): List<EcoCommand> {
         return listOf(
-            CommandTalismans
+            talismansCommand()
         )
     }
 
     override fun loadListeners(): List<Listener> {
         return listOf(
-            BlockPlaceListener,
-            DiscoverRecipeListener,
             TalismanBag
         )
     }
@@ -95,10 +99,13 @@ class TalismansPlugin : LibreforgePlugin() {
         )
     }
 
+    override val discoversRecipes: Boolean
+        get() = configYml.getBool("crafting.discover")
+
     override fun getCustomCharts() = listOf(
         EcoMetricsChart.SingleLine("total_talismans") { Talismans.values().size },
         EcoMetricsChart.SimplePie("discover_recipes") {
-            if (configYml.getBool("crafting.discover")) "enabled" else "disabled"
+            if (discoversRecipes) "enabled" else "disabled"
         },
         EcoMetricsChart.SimplePie("read_inventory") {
             if (configYml.getBool("read-inventory")) "enabled" else "disabled"

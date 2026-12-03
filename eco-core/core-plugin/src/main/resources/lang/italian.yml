@@ -1,0 +1,52 @@
+# Italian text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&6&lTalismans&r &8» &r"
+  no-permission: "&cNon hai il permesso per farlo!"
+  not-player: "&cQuesto comando deve essere eseguito da un giocatore"
+  invalid-command: "&cSottocomando sconosciuto!"
+  reloaded: "Ricaricato in %time%ms! %count% talismani caricati."
+
+  needs-player: "&cDevi specificare un giocatore"
+  invalid-player: "&cGiocatore non valido!"
+  needs-talisman: "&cDevi specificare un talismano"
+  invalid-talisman: "&cTalismano non valido!"
+  invalid-amount: "&cQuantità non valida!"
+  invalid-level: "&cQuel livello non esiste!"
+  give-success: "Hai dato &a%talisman%&r a &a%recipient%"
+  needs-action: "&cDevi specificare add, set o remove"
+  bagslots-success: "Slot della borsa acquistati di &a%player%&r impostati a &a%slots%"
+  bag-upgrade-success: "La tua borsa dei talismani ora ha &a%size%&r slot!"
+  bag-upgrade-cannot-afford: "&cNon puoi permettertelo! Costa %price%&c."
+  bag-upgrade-max: "&cLa tua borsa dei talismani è già alla dimensione massima!"
+
+configs:
+  config:
+    bag:
+      title: "Borsa dei talismani"
+      blocked-item:
+        name: "&cLa tua borsa dei talismani non è abbastanza grande!"
+      close:
+        name: "&cChiudi"
+      upgrade:
+        name: "&aCompra uno slot"
+        lore:
+          - ""
+          - "&fDimensione: &a%size%&f/&a%max_size%"
+          - "&fPrezzo: %price%"
+          - ""
+          - "&eClicca per comprare!"
+        max-item:
+          name: "&cLa tua borsa è alla dimensione massima"
