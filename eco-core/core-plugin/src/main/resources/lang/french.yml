@@ -36,15 +36,17 @@ configs:
   config:
     bag:
       title: "Sac à talismans"
-      blocked-item: "black_stained_glass_pane name:\"&cTon sac à talismans n'est pas assez grand !\""
+      blocked-item:
+        name: "&cTon sac à talismans n'est pas assez grand !"
       close:
-        item: "barrier name:\"&cFermer\""
+        name: "&cFermer"
       upgrade:
-        item: "emerald name:\"&aAcheter un emplacement\""
+        name: "&aAcheter un emplacement"
         lore:
           - ""
           - "&fTaille : &a%size%&f/&a%max_size%"
           - "&fPrix : %price%"
           - ""
           - "&eClique pour acheter !"
-        max-item: "barrier name:\"&cTon sac est à sa taille maximale\""
+        max-item:
+          name: "&cTon sac est à sa taille maximale"

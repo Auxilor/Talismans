@@ -21,6 +21,7 @@ import wiki.ecohub.game.item.lookup.EmptyTestableItem
 import wiki.ecohub.game.item.toSNBT
 import wiki.ecohub.modules.menus.SlotLocation
 import wiki.ecohub.modules.menus.component.closeButton
+import wiki.ecohub.modules.menus.getConfigItem
 import wiki.ecohub.modules.menus.getSlotLocations
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.menu.Menu
@@ -120,9 +121,11 @@ object TalismanBag : Listener {
             0
         )
 
-        emptyItem = ItemStackBuilder(Items.lookup(plugin.configYml.getString("bag.blocked-item")))
-            .addLoreLines(plugin.configYml.getStrings("bag.blocked-item-lore"))
-            .build()
+        val blockedLore = plugin.configYml.getStrings("bag.blocked-item-lore")
+        emptyItem = plugin.configYml.getSubsectionOrNull("bag.blocked-item")?.getConfigItem(lore = blockedLore)
+            ?: ItemStackBuilder(Items.lookup(plugin.configYml.getString("bag.blocked-item")))
+                .addLoreLines(blockedLore)
+                .build()
 
         val customSlots = plugin.configYml.getSubsections("bag.custom-slots")
             .map { ConfigSlot(it) to it.getSlotLocations() }

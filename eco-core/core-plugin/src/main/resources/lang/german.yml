@@ -36,15 +36,17 @@ configs:
   config:
     bag:
       title: "Talismantasche"
-      blocked-item: "black_stained_glass_pane name:\"&cDeine Talismantasche ist nicht groß genug!\""
+      blocked-item:
+        name: "&cDeine Talismantasche ist nicht groß genug!"
       close:
-        item: "barrier name:\"&cSchließen\""
+        name: "&cSchließen"
       upgrade:
-        item: "emerald name:\"&aTaschenplatz kaufen\""
+        name: "&aTaschenplatz kaufen"
         lore:
           - ""
           - "&fGröße: &a%size%&f/&a%max_size%"
           - "&fPreis: %price%"
           - ""
           - "&eKlicke zum Kaufen!"
-        max-item: "barrier name:\"&cDeine Tasche hat ihre maximale Größe\""
+        max-item:
+          name: "&cDeine Tasche hat ihre maximale Größe"

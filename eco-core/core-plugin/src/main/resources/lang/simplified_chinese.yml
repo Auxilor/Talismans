@@ -36,15 +36,17 @@ configs:
   config:
     bag:
       title: "护符背包"
-      blocked-item: "black_stained_glass_pane name:\"&c你的护符背包不够大！\""
+      blocked-item:
+        name: "&c你的护符背包不够大！"
       close:
-        item: "barrier name:\"&c关闭\""
+        name: "&c关闭"
       upgrade:
-        item: "emerald name:\"&a购买一个背包格\""
+        name: "&a购买一个背包格"
         lore:
           - ""
           - "&f容量：&a%size%&f/&a%max_size%"
           - "&f价格：%price%"
           - ""
           - "&e点击购买！"
-        max-item: "barrier name:\"&c你的背包已达到最大容量\""
+        max-item:
+          name: "&c你的背包已达到最大容量"

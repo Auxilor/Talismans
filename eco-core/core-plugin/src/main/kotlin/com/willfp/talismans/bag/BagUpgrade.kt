@@ -7,22 +7,19 @@ import wiki.ecohub.core.price.ConfiguredPrice
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.builder.ItemStackBuilder
 import wiki.ecohub.modules.menus.SlotLocation
+import wiki.ecohub.modules.menus.getConfigItem
 import wiki.ecohub.modules.menus.getSlotLocations
 import wiki.ecohub.ui.placeholder.type.StaticPlaceholder
 import wiki.ecohub.ui.text.formatEco
 
-class BagUpgrade(config: Config) {
+class BagUpgrade(private val config: Config) {
     val locations: List<SlotLocation> = config.getSlotLocations(default = listOf(SlotLocation(row = 1, column = 9)))
 
     val minimumRows = locations.maxOfOrNull { it.row } ?: 1
 
     val maxSize = config.getIntOrNull("max-size") ?: 27
 
-    private val item = config.getString("item")
-
     private val lore = config.getStrings("lore")
-
-    private val maxItem = config.getStringOrNull("max-item") ?: item
 
     private val maxLore = config.getStringsOrNull("max-lore") ?: lore
 
@@ -38,16 +35,21 @@ class BagUpgrade(config: Config) {
         val maxed = size >= cap
         val price = priceFor(size + 1).getDisplay(player)
 
-        return ItemStackBuilder(Items.lookup(if (maxed) maxItem else item))
-            .addLoreLines(
-                (if (maxed) maxLore else lore).map { line ->
-                    line.replace(oldValue = "%size%", newValue = size.toString())
-                        .replace(oldValue = "%max_size%", newValue = cap.toString())
-                        .replace(oldValue = "%price%", newValue = price)
-                        .replace(oldValue = "%bought%", newValue = bought.toString())
-                        .formatEco(player, formatPlaceholders = true)
-                }
-            )
-            .build()
+        val lines = (if (maxed) maxLore else lore).map { line ->
+            line.replace(oldValue = "%size%", newValue = size.toString())
+                .replace(oldValue = "%max_size%", newValue = cap.toString())
+                .replace(oldValue = "%price%", newValue = price)
+                .replace(oldValue = "%bought%", newValue = bought.toString())
+                .formatEco(player, formatPlaceholders = true)
+        }
+
+        return if (maxed) maxItem(lines) else config.getConfigItem(lore = lines)
+    }
+
+    private fun maxItem(lines: List<String>): ItemStack {
+        config.getSubsectionOrNull("max-item")?.let { return it.getConfigItem(lore = lines) }
+
+        val lookup = config.getStringOrNull("max-item") ?: return config.getConfigItem(lore = lines)
+        return ItemStackBuilder(Items.lookup(lookup)).addLoreLines(lines).build()
     }
 }
