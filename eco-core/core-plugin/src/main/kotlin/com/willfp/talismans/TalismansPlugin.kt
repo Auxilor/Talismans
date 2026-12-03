@@ -1,5 +1,8 @@
 package com.willfp.talismans
 
+import com.willfp.talismans.talismans.util.holdsTalisman
+import org.bukkit.event.EventPriority
+import wiki.ecohub.game.block.guard.preventPlacing
 import com.willfp.talismans.bag.TalismanBag
 import com.willfp.talismans.command.talismansCommand
 import com.willfp.talismans.display.TalismanDisplay
@@ -7,7 +10,6 @@ import com.willfp.talismans.libreforge.ConditionHasTalisman
 import com.willfp.talismans.libreforge.SlotTypeTalisman
 import com.willfp.talismans.talismans.TalismanTag
 import com.willfp.talismans.talismans.Talismans
-import com.willfp.talismans.talismans.util.BlockPlaceListener
 import com.willfp.talismans.talismans.util.TalismanChecks
 import org.bukkit.entity.Player
 import org.bukkit.event.Listener
@@ -61,6 +63,11 @@ class TalismansPlugin : EcoPlugin() {
         registerSpecificRefreshFunction<Player> {
             TalismanChecks.clearCache(it)
         }
+
+        preventPlacing(EventPriority.LOW) { item ->
+            TalismanChecks.getTalismanOnItem(item) != null ||
+                configYml.getBool("prevent-talisman-shulker-place") && item.holdsTalisman()
+        }
     }
 
     override fun handleReload() {
@@ -82,7 +89,6 @@ class TalismansPlugin : EcoPlugin() {
 
     override fun loadListeners(): List<Listener> {
         return listOf(
-            BlockPlaceListener,
             TalismanBag
         )
     }
