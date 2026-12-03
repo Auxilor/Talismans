@@ -4,7 +4,7 @@ import com.willfp.talismans.talismans.Talismans
 import org.bukkit.Bukkit
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
-import wiki.ecohub.game.drop.DropQueue
+import wiki.ecohub.game.entity.player.giveOrDrop
 import wiki.ecohub.game.entity.runOwned
 import wiki.ecohub.ui.text.formatEco
 
@@ -41,10 +41,7 @@ internal fun CommandBuilder<CommandSender>.giveCommand() = subcommand(
             val itemStack = talisman.itemStack
             itemStack.amount = amount
 
-            DropQueue(receiver)
-                .addItem(itemStack)
-                .giveDirectly()
-                .push()
+            receiver.giveOrDrop(itemStack)
         }
     }
 
