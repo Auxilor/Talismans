@@ -1,14 +1,12 @@
 package com.willfp.talismans.command
 
 import com.willfp.talismans.talismans.Talismans
-import org.bukkit.Bukkit
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
+import wiki.ecohub.core.command.itemAmountCompletions
 import wiki.ecohub.game.entity.player.giveOrDrop
 import wiki.ecohub.game.entity.runOwned
 import wiki.ecohub.ui.text.formatEco
-
-private val amountCompletions = listOf("1", "2", "3", "4", "5", "10", "32", "64")
 
 private const val AMOUNT_ARGS = 3
 
@@ -20,15 +18,14 @@ internal fun CommandBuilder<CommandSender>.giveCommand() = subcommand(
     permission = "talismans.command.give"
 ) {
     executes {
-        val receiverName = argument(0, "needs-player")
+        val receiver = player(0, "needs-player")
         val talismanName = argument(1, "needs-talisman")
-        val amount = args.getOrNull(2)?.toIntOrNull() ?: 1
+        val amount = intOrDefault(2, 1)
 
         if (amount < 1) {
             fail("invalid-amount")
         }
 
-        val receiver = Bukkit.getPlayer(receiverName) ?: fail("invalid-player")
         val talisman = Talismans.getByID(talismanName) ?: fail("invalid-talisman")
 
         receiver.runOwned(plugin) {
@@ -49,7 +46,7 @@ internal fun CommandBuilder<CommandSender>.giveCommand() = subcommand(
         when (args.size) {
             1 -> playerNames()
             2 -> Talismans.values().map { it.id.key }
-            AMOUNT_ARGS -> amountCompletions
+            AMOUNT_ARGS -> itemAmountCompletions
             else -> emptyList()
         }
     }
