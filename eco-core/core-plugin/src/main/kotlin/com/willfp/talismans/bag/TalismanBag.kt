@@ -16,11 +16,11 @@ import wiki.ecohub.data.PersistentDataKeyType
 import wiki.ecohub.game.drop.DropQueue
 import wiki.ecohub.game.entity.player.profile
 import wiki.ecohub.game.item.Items
-import wiki.ecohub.game.item.builder.ItemStackBuilder
 import wiki.ecohub.game.item.lookup.EmptyTestableItem
 import wiki.ecohub.game.item.toSNBT
 import wiki.ecohub.modules.menus.SlotLocation
 import wiki.ecohub.modules.menus.component.closeButton
+import wiki.ecohub.modules.menus.getConfigItem
 import wiki.ecohub.modules.menus.getSlotLocations
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.menu.Menu
@@ -120,9 +120,8 @@ object TalismanBag : Listener {
             0
         )
 
-        emptyItem = ItemStackBuilder(Items.lookup(plugin.configYml.getString("bag.blocked-item")))
-            .addLoreLines(plugin.configYml.getStrings("bag.blocked-item-lore"))
-            .build()
+        emptyItem = plugin.configYml.getSubsection("bag.blocked-item")
+            .getConfigItem(lore = plugin.configYml.getStrings("bag.blocked-item-lore"))
 
         val customSlots = plugin.configYml.getSubsections("bag.custom-slots")
             .map { ConfigSlot(it) to it.getSlotLocations() }

@@ -4,8 +4,6 @@ import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.config.Config
 import wiki.ecohub.core.price.ConfiguredPrice
-import wiki.ecohub.game.item.Items
-import wiki.ecohub.game.item.builder.ItemStackBuilder
 import wiki.ecohub.modules.menus.SlotLocation
 import wiki.ecohub.modules.menus.getConfigItem
 import wiki.ecohub.modules.menus.getSlotLocations
@@ -21,7 +19,7 @@ class BagUpgrade(private val config: Config) {
 
     private val lore = config.getStrings("lore")
 
-    private val maxItem = config.getStringOrNull("max-item")
+    private val maxItem = config.getSubsectionOrNull("max-item")
 
     private val maxLore = config.getStringsOrNull("max-lore") ?: lore
 
@@ -46,7 +44,7 @@ class BagUpgrade(private val config: Config) {
         }
 
         if (maxed && maxItem != null) {
-            return ItemStackBuilder(Items.lookup(maxItem)).addLoreLines(lines).build()
+            return maxItem.getConfigItem(lore = lines)
         }
 
         return config.getConfigItem(lore = lines)

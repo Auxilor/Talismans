@@ -36,7 +36,8 @@ configs:
   config:
     bag:
       title: "Сумка талисманов"
-      blocked-item: "black_stained_glass_pane name:\"&cТвоя сумка талисманов недостаточно большая!\""
+      blocked-item:
+        name: "&cТвоя сумка талисманов недостаточно большая!"
       close:
         name: "&cЗакрыть"
       upgrade:
@@ -47,4 +48,5 @@ configs:
           - "&fЦена: %price%"
           - ""
           - "&eНажми, чтобы купить!"
-        max-item: "barrier name:\"&cТвоя сумка максимального размера\""
+        max-item:
+          name: "&cТвоя сумка максимального размера"
