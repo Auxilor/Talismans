@@ -1,7 +1,7 @@
 package com.willfp.talismans.libreforge
 
-import com.willfp.talismans.talismans.Talisman
-import com.willfp.talismans.talismans.util.TalismanChecks
+import com.willfp.talismans.talismans.service.ActiveTalismanService
+import com.willfp.talismans.talismans.service.TalismanHolder
 import org.bukkit.entity.Player
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
@@ -13,15 +13,17 @@ import wiki.ecohub.rules.holder.ProvidedHolder
 import wiki.ecohub.rules.holder.get
 import wiki.ecohub.ui.text.containsIgnoreCase
 
-object ConditionHasTalisman : Condition<NoCompileData>("has_talisman") {
+class ConditionHasTalisman(
+    private val active: ActiveTalismanService
+) : Condition<NoCompileData>("has_talisman") {
     override val description = "Passes when the player has the specified talisman."
 
     override val categories = setOf("inventory")
 
     override val arguments = arguments {
         require(
-            "talisman",
-            "You must specify the talisman!",
+            name = "talisman",
+            message = "You must specify the talisman!",
             description = "The id of the talisman to check for.",
             type = ArgType.STRING,
             example = "experience_1"
@@ -36,10 +38,8 @@ object ConditionHasTalisman : Condition<NoCompileData>("has_talisman") {
     ): Boolean {
         val player = dispatcher.get<Player>() ?: return false
 
-        return TalismanChecks.getTalismansOnPlayer(player)
-            .map { it.holder }
-            .filterIsInstance<Talisman>()
-            .map { it.id.key }
+        return active.holdersOn(player)
+            .mapNotNull { (it.holder as? TalismanHolder)?.run { talisman.id } }
             .containsIgnoreCase(config.getString("talisman"))
     }
 }

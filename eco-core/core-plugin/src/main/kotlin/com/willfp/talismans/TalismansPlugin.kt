@@ -1,126 +1,154 @@
 package com.willfp.talismans
 
-import com.willfp.talismans.talismans.util.holdsTalisman
-import org.bukkit.event.EventPriority
-import wiki.ecohub.game.block.guard.preventPlacing
-import com.willfp.talismans.bag.TalismanBag
-import com.willfp.talismans.command.talismansCommand
-import com.willfp.talismans.display.TalismanDisplay
-import com.willfp.talismans.libreforge.ConditionHasTalisman
-import com.willfp.talismans.libreforge.SlotTypeTalisman
-import com.willfp.talismans.talismans.TalismanTag
-import com.willfp.talismans.talismans.Talismans
-import com.willfp.talismans.talismans.util.TalismanChecks
+import com.willfp.talismans.api.TalismansApi
+import com.willfp.talismans.bag.integration.BagPlaceholders
+import com.willfp.talismans.bag.integration.BagQuitListener
+import com.willfp.talismans.bag.integration.BagSettings
+import com.willfp.talismans.bag.service.BagService
+import com.willfp.talismans.bag.service.BagUpgradeService
+import com.willfp.talismans.bag.service.ProfileBagStore
+import com.willfp.talismans.bag.ui.BagMenu
+import com.willfp.talismans.bag.ui.BagUpgradeButton
+import com.willfp.talismans.commands.CommandServices
+import com.willfp.talismans.commands.talismansCommand
+import com.willfp.talismans.core.api.TalismansServices
+import com.willfp.talismans.core.error.LoadReport
+import com.willfp.talismans.core.persistence.BagDataKeys
+import com.willfp.talismans.core.placeholders.PlaceholderRegistrar
+import com.willfp.talismans.core.registry.CategoryOptions
+import com.willfp.talismans.core.registry.ConfigDrivenRegistry
+import com.willfp.talismans.libreforge.LibreforgeRegistrations
+import com.willfp.talismans.talismans.integration.HigherLevelCycles
+import com.willfp.talismans.talismans.integration.PlayerItemSources
+import com.willfp.talismans.talismans.integration.TalismanLoader
+import com.willfp.talismans.talismans.integration.TalismanSettings
+import com.willfp.talismans.talismans.integration.TalismanTag
+import com.willfp.talismans.talismans.service.ActiveTalismanService
+import com.willfp.talismans.talismans.service.Talisman
+import com.willfp.talismans.talismans.service.TalismanCatalogueService
+import com.willfp.talismans.talismans.service.TalismanItemStore
+import com.willfp.talismans.talismans.service.TalismanService
+import com.willfp.talismans.talismans.ui.TalismanDisplay
 import org.bukkit.entity.Player
+import org.bukkit.event.EventPriority
 import org.bukkit.event.Listener
+import org.bukkit.plugin.ServicePriority
+import wiki.ecohub.config.LegacyLocation
 import wiki.ecohub.config.category.NativeConfigCategory
 import wiki.ecohub.core.command.EcoCommand
 import wiki.ecohub.core.plugin.EcoPlugin
+import wiki.ecohub.game.block.guard.preventPlacing
 import wiki.ecohub.game.item.Items
+import wiki.ecohub.modules.recipe.Recipes
 import wiki.ecohub.provider.metrics.EcoMetricsChart
-import wiki.ecohub.rules.condition.Conditions
 import wiki.ecohub.rules.holder.registerSpecificHolderProvider
 import wiki.ecohub.rules.holder.registerSpecificRefreshFunction
-import wiki.ecohub.rules.holder.slot.SlotTypes
 import wiki.ecohub.ui.display.DisplayModule
 
-internal lateinit var plugin: TalismansPlugin
-    private set
+private fun chartValue(enabled: Boolean): String = if (enabled) "enabled" else "disabled"
 
+/** Composition root: wiring only. */
 class TalismansPlugin : EcoPlugin() {
-    init {
-        plugin = this
+    private val report = LoadReport().apply { quiet = true }
+    private val settings = TalismanSettings(this)
 
-        TalismanChecks.registerItemStackProvider {
-            TalismanBag.getTalismans(it)
-        }
+    private val talismanRegistry: ConfigDrivenRegistry<Talisman> = ConfigDrivenRegistry(
+        id = "talisman",
+        directory = "talismans",
+        displayName = "talismans",
+        loader = TalismanLoader(this, ::talismanItemStore),
+        report = report,
+        options = CategoryOptions(
+            legacyLocation = LegacyLocation(filename = "talismans.yml", section = "talismans"),
+            onBeforeReload = ::unloadTalismans
+        )
+    )
 
-        TalismanChecks.registerItemStackProvider {
-            if (configYml.getBool("read-inventory") && !configYml.getBool("offhand-only"))
-                it.inventory.contents.filterNotNull()
-            else emptyList()
-        }
+    private val talismans = TalismanService(talismanRegistry)
+    private val itemStore = TalismanItemStore(talismans)
 
-        TalismanChecks.registerItemStackProvider { player ->
-            if (configYml.getBool("read-enderchest") && !configYml.getBool("offhand-only"))
-                player.enderChest.contents.filterNotNull()
-            else emptyList()
-        }
-    }
+    private val bagSettings = BagSettings(this)
+    private val bag = BagService(ProfileBagStore(BagDataKeys()), bagSettings, itemStore)
+    private val upgrades = BagUpgradeService(bag)
+    private val bagMenu = BagMenu(this, bagSettings, bag, itemStore, BagUpgradeButton(this, bag, upgrades))
+
+    private val sources = PlayerItemSources(settings)
+    private val active = ActiveTalismanService(
+        talismans,
+        itemStore,
+        settings,
+        listOf(bag::talismansOf, sources::inventory, sources::enderChest)
+    )
+
+    private val libreforge = LibreforgeRegistrations(active)
+    private val placeholderRegistrar = PlaceholderRegistrar(this)
 
     override fun handleLoad() {
-        Items.registerTag(TalismanTag)
-        Conditions.register(ConditionHasTalisman)
+        Items.registerTag(TalismanTag(this, talismans, itemStore))
+        libreforge.registerConditions()
     }
 
     override fun handleEnable() {
-        SlotTypes.register(SlotTypeTalisman)
+        libreforge.registerSlotTypes()
 
-        registerSpecificHolderProvider<Player> {
-            TalismanChecks.getTalismansOnPlayer(it)
-        }
+        registerSpecificHolderProvider<Player> { active.holdersOn(it) }
+        registerSpecificRefreshFunction<Player> { active.clearCache(it) }
 
-        registerSpecificRefreshFunction<Player> {
-            TalismanChecks.clearCache(it)
-        }
+        preventPlacing(EventPriority.LOW) { itemStore.blocksPlacing(it, settings.preventsShulkerPlace) }
 
-        preventPlacing(EventPriority.LOW) { item ->
-            TalismanChecks.getTalismanOnItem(item) != null ||
-                configYml.getBool("prevent-talisman-shulker-place") && item.holdsTalisman()
-        }
+        server.servicesManager.register(
+            TalismansApi::class.java,
+            TalismansServices(talismans = TalismanCatalogueService(talismans)),
+            this,
+            ServicePriority.Normal
+        )
     }
 
     override fun handleReload() {
-        TalismanBag.update()
-        TalismanChecks.reload()
+        bagMenu.rebuild()
+        placeholderRegistrar.registerAll(listOf(BagPlaceholders(bag)))
+        HigherLevelCycles(logger, talismans).warn()
+
+        if (!report.quiet) {
+            logger.info(report.summary())
+        }
+        report.reset()
     }
 
-    override fun loadConfigCategories(): List<NativeConfigCategory> {
-        return listOf(
-            Talismans
-        )
+    override fun handleAfterLoad() {
+        report.quiet = false
     }
 
-    override fun loadPluginCommands(): List<EcoCommand> {
-        return listOf(
-            talismansCommand()
-        )
-    }
+    override fun loadConfigCategories(): List<NativeConfigCategory> = listOf(talismanRegistry)
 
-    override fun loadListeners(): List<Listener> {
-        return listOf(
-            TalismanBag
-        )
-    }
+    override fun loadPluginCommands(): List<EcoCommand> = listOf(
+        talismansCommand(CommandServices(talismans, bag, bagMenu))
+    )
 
-    override fun loadDisplayModules(): List<DisplayModule> {
-        return listOf(
-            TalismanDisplay
-        )
-    }
+    override fun loadListeners(): List<Listener> = listOf(BagQuitListener(this, bag))
+
+    override fun loadDisplayModules(): List<DisplayModule> = listOf(TalismanDisplay(this, itemStore))
 
     override val discoversRecipes: Boolean
-        get() = configYml.getBool("crafting.discover")
+        get() = settings.discoversRecipes
 
     override fun getCustomCharts() = listOf(
-        EcoMetricsChart.SingleLine("total_talismans") { Talismans.values().size },
-        EcoMetricsChart.SimplePie("discover_recipes") {
-            if (discoversRecipes) "enabled" else "disabled"
-        },
-        EcoMetricsChart.SimplePie("read_inventory") {
-            if (configYml.getBool("read-inventory")) "enabled" else "disabled"
-        },
-        EcoMetricsChart.SimplePie("read_enderchest") {
-            if (configYml.getBool("read-enderchest")) "enabled" else "disabled"
-        },
-        EcoMetricsChart.SimplePie("read_shulkerboxes") {
-            if (configYml.getBool("read-shulkerboxes")) "enabled" else "disabled"
-        },
-        EcoMetricsChart.SimplePie("top_level_only") {
-            if (configYml.getBool("top-level-only")) "enabled" else "disabled"
-        },
-        EcoMetricsChart.SimplePie("offhand_only") {
-            if (configYml.getBool("offhand-only")) "enabled" else "disabled"
-        }
+        EcoMetricsChart.SingleLine("total_talismans") { talismans.all().size },
+        EcoMetricsChart.SimplePie("discover_recipes") { chartValue(discoversRecipes) },
+        EcoMetricsChart.SimplePie("read_inventory") { chartValue(settings.readsInventory) },
+        EcoMetricsChart.SimplePie("read_enderchest") { chartValue(settings.readsEnderChest) },
+        EcoMetricsChart.SimplePie("read_shulkerboxes") { chartValue(settings.readsShulkerBoxes) },
+        EcoMetricsChart.SimplePie("top_level_only") { chartValue(settings.topLevelOnly) },
+        EcoMetricsChart.SimplePie("offhand_only") { chartValue(settings.offhandOnly) }
     )
+
+    private fun talismanItemStore(): TalismanItemStore = itemStore
+
+    private fun unloadTalismans() {
+        for (talisman in talismans.all()) {
+            talisman.item.recipe?.let { Recipes.unregister(it) }
+        }
+
+        itemStore.clearMaterials()
+    }
 }
