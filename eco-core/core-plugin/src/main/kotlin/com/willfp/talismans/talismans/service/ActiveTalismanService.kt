@@ -43,6 +43,11 @@ class ActiveTalismanService(
         }.toSet()
     }
 
+    /** Reads talismans from [source] too, after the sources given at construction. */
+    fun addSource(source: (Player) -> List<ItemStack>) {
+        sources += source
+    }
+
     /** Forgets [player]'s cached talismans, so the next read finds them again. */
     fun clearCache(player: Player) {
         cachedItems.invalidate(player)

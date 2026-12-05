@@ -56,6 +56,10 @@ class BagUpgradeButton(
                 )
                 reopen(player)
             }
+
+            BagUpgradeStatus.CANCELLED -> {
+                return
+            }
         }
     }
 }

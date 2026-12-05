@@ -1,5 +1,7 @@
 package com.willfp.talismans.talismans.integration
 
+import com.willfp.talismans.api.player.TalismanOptions
+import com.willfp.talismans.api.player.TalismanSources
 import org.bukkit.entity.Player
 import wiki.ecohub.core.platform.highestNumericalPermission
 import wiki.ecohub.core.plugin.EcoPlugin
@@ -36,11 +38,27 @@ class TalismanSettings(private val plugin: EcoPlugin) {
     val discoversRecipes: Boolean
         get() = plugin.configYml.getBool("crafting.discover")
 
+    /** `talisman-limit`: 0 to use permissions. */
+    val talismanLimit: Int
+        get() = plugin.configYml.getInt("talisman-limit")
+
+    fun options(): TalismanOptions = TalismanOptions(
+        sources = TalismanSources(
+            inventory = readsInventory,
+            enderChest = readsEnderChest,
+            shulkerBoxes = readsShulkerBoxes,
+            offhandOnly = offhandOnly
+        ),
+        topLevelOnly = topLevelOnly,
+        talismanLimit = talismanLimit,
+        preventShulkerPlace = preventsShulkerPlace,
+        discoverRecipes = discoversRecipes
+    )
+
     /** `talisman-limit`, or the highest `talismans.limit.<n>` permission when it is 0; unlimited with neither. */
     fun limitFor(player: Player): Int {
-        val configLimit = plugin.configYml.getInt("talisman-limit")
-        if (configLimit > 0) {
-            return configLimit
+        if (talismanLimit > 0) {
+            return talismanLimit
         }
 
         val highest = player.highestNumericalPermission("talismans.limit", -1.0).toInt()

@@ -44,7 +44,10 @@ enum class BagUpgradeStatus {
     CANNOT_AFFORD,
 
     /** The next slot can be bought. */
-    BUYABLE
+    BUYABLE,
+
+    /** The next slot could be bought, but `TalismanBagUpgradeEvent` was cancelled. */
+    CANCELLED
 }
 
 /** Whether a bag of [size] can grow past [cap]; [canAfford] is only asked when it can. */

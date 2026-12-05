@@ -1,9 +1,11 @@
 package com.willfp.talismans.bag.ui
 
+import com.willfp.talismans.api.event.TalismanBagOpenEvent
 import com.willfp.talismans.bag.integration.BagSettings
 import com.willfp.talismans.bag.model.MAX_BAG_ROWS
 import com.willfp.talismans.bag.service.BagLayout
 import com.willfp.talismans.bag.service.BagService
+import com.willfp.talismans.core.event.EventDispatcher
 import com.willfp.talismans.talismans.service.TalismanItemStore
 import org.bukkit.Material
 import org.bukkit.entity.Player
@@ -46,12 +48,23 @@ class BagMenu(
     private val settings: BagSettings,
     private val bag: BagService,
     private val itemStore: TalismanItemStore,
-    private val upgradeButton: BagUpgradeButton
+    private val upgradeButton: BagUpgradeButton,
+    private val events: EventDispatcher
 ) {
     private val menus = ConcurrentHashMap<Int, Menu>()
 
-    fun open(player: Player) {
+    /**
+     * Opens [player]'s bag unless [TalismanBagOpenEvent] is cancelled.
+     *
+     * @return False when it was cancelled.
+     */
+    fun open(player: Player): Boolean {
+        if (!events.dispatch(TalismanBagOpenEvent(player))) {
+            return false
+        }
+
         menus.getValue(bag.rows(player)).open(player)
+        return true
     }
 
     fun rebuild() {

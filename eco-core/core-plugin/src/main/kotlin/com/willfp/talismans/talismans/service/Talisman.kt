@@ -1,6 +1,7 @@
 package com.willfp.talismans.talismans.service
 
 import com.willfp.talismans.api.talisman.Talisman as ApiTalisman
+import com.willfp.talismans.api.talisman.TalismanRecipe
 import org.bukkit.inventory.ItemStack
 
 /** A talisman loaded from `talismans/<id>.yml`. */
@@ -14,6 +15,12 @@ class Talisman(
 ) : ApiTalisman {
     /** The libreforge holder giving this talisman's effects to players carrying it. */
     val holder = TalismanHolder(this, effects)
+
+    override val itemLookup: String
+        get() = item.lookup
+
+    override val recipe: TalismanRecipe?
+        get() = item.recipe
 
     override val itemStack: ItemStack
         get() = item.itemStack

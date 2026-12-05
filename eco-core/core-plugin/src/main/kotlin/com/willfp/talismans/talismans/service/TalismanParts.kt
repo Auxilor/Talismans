@@ -1,5 +1,6 @@
 package com.willfp.talismans.talismans.service
 
+import com.willfp.talismans.api.talisman.TalismanRecipe
 import com.willfp.talismans.core.persistence.TalismanKeys
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.modules.recipe.crafting.CraftingRecipe
@@ -10,8 +11,12 @@ import wiki.ecohub.rules.holder.Holder
 /** A talisman's item and the recipe that crafts it. */
 class TalismanItem(
     private val item: ItemStack,
+    /** `item`: the lookup string the item is made from. */
+    val lookup: String,
+    /** The recipe settings when `craftable` is true, or null. */
+    val recipe: TalismanRecipe?,
     /** The registered recipe when `craftable` is true, or null. */
-    val recipe: CraftingRecipe?
+    val craftingRecipe: CraftingRecipe?
 ) {
     /** A fresh copy of the talisman item. */
     val itemStack: ItemStack

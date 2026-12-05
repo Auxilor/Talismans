@@ -1,5 +1,6 @@
 package com.willfp.talismans.talismans.integration
 
+import com.willfp.talismans.api.talisman.TalismanRecipe
 import com.willfp.talismans.core.error.LoadContext
 import com.willfp.talismans.core.persistence.TalismanKeys
 import com.willfp.talismans.core.registry.ConfigLoader
@@ -16,7 +17,6 @@ import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.builder.ItemStackBuilder
 import wiki.ecohub.game.item.lookup.EmptyTestableItem
 import wiki.ecohub.modules.recipe.Recipes
-import wiki.ecohub.modules.recipe.crafting.CraftingRecipe
 import wiki.ecohub.rules.condition.Conditions
 import wiki.ecohub.rules.effect.Effects
 import wiki.ecohub.ui.display.Display
@@ -52,7 +52,7 @@ class TalismanLoader(
             name = name,
             description = description,
             higherLevelOf = config.getStringOrNull("higherLevelOf"),
-            item = TalismanItem(item, recipe(id, item, config)),
+            item = talismanItem(id, item, config),
             effects = TalismanEffects(
                 effects = Effects.compile(config.getSubsections("effects"), context.violationContext),
                 conditions = Conditions.compile(config.getSubsections("conditions"), context.violationContext)
@@ -60,15 +60,24 @@ class TalismanLoader(
         )
     }
 
-    private fun recipe(id: String, item: ItemStack, config: Config): CraftingRecipe? =
-        config.getBool("craftable").takeIf { it }?.let {
-            Recipes.createAndRegisterRecipe(
-                plugin,
-                id,
-                item.clone(),
-                config.getStrings("recipe"),
-                config.getStringOrNull("crafting-permission") ?: config.getStringOrNull("recipe-permission"),
-                config.getBool("shapeless")
-            )
-        }
+    private fun recipeSettings(config: Config): TalismanRecipe? = config.getBool("craftable").takeIf { it }?.let {
+        TalismanRecipe(
+            ingredients = config.getStrings("recipe"),
+            permission = config.getStringOrNull("crafting-permission") ?: config.getStringOrNull("recipe-permission"),
+            shapeless = config.getBool("shapeless")
+        )
+    }
+
+    private fun talismanItem(id: String, item: ItemStack, config: Config): TalismanItem {
+        val recipe = recipeSettings(config)
+
+        return TalismanItem(
+            item = item,
+            lookup = config.getString("item"),
+            recipe = recipe,
+            craftingRecipe = recipe?.let {
+                Recipes.createAndRegisterRecipe(plugin, id, item.clone(), it.ingredients, it.permission, it.shapeless)
+            }
+        )
+    }
 }

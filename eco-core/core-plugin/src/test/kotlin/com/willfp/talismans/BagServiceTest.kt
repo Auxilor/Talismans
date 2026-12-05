@@ -1,5 +1,6 @@
 package com.willfp.talismans
 
+import com.willfp.talismans.api.event.TalismanBagUpgradeEvent
 import com.willfp.talismans.bag.integration.BagSettings
 import com.willfp.talismans.bag.integration.BagUpgrade
 import com.willfp.talismans.bag.model.BagUpgradeStatus
@@ -28,6 +29,7 @@ class BagServiceTest {
         registerMaterial(Material.EMERALD)
     }
     private val bag = BagService(store, settings, itemStore)
+    private val upgrades = BagUpgradeService(bag, RecordingEvents())
     private val player = mockk<Player>(relaxed = true) { every { uniqueId } returns UUID.randomUUID() }
 
     private val talismanItem: ItemStack = fakeItem().also {
@@ -90,7 +92,7 @@ class BagServiceTest {
         val price = mockk<ConfiguredPrice>(relaxed = true) { every { canAfford(player) } returns true }
         val upgrade = upgradeCosting(price)
 
-        assertEquals(BagUpgradeStatus.BUYABLE, BagUpgradeService(bag).buy(player, upgrade))
+        assertEquals(BagUpgradeStatus.BUYABLE, upgrades.buy(player, upgrade))
         assertEquals(3, store.bought)
         verify { price.pay(player) }
     }
@@ -99,7 +101,7 @@ class BagServiceTest {
     fun `poor player buys nothing`() {
         val price = mockk<ConfiguredPrice>(relaxed = true) { every { canAfford(player) } returns false }
 
-        assertEquals(BagUpgradeStatus.CANNOT_AFFORD, BagUpgradeService(bag).buy(player, upgradeCosting(price)))
+        assertEquals(BagUpgradeStatus.CANNOT_AFFORD, upgrades.buy(player, upgradeCosting(price)))
         assertEquals(2, store.bought)
         verify(exactly = 0) { price.pay(any()) }
     }
@@ -108,8 +110,21 @@ class BagServiceTest {
     fun `full bag buys nothing`() {
         val upgrade = upgradeCosting(mockk(relaxed = true), max = 7)
 
-        assertEquals(BagUpgradeStatus.MAX, BagUpgradeService(bag).buy(player, upgrade))
+        assertEquals(BagUpgradeStatus.MAX, upgrades.buy(player, upgrade))
         assertEquals(2, store.bought)
+    }
+
+    @Test
+    fun `cancelled upgrade buys nothing`() {
+        val price = mockk<ConfiguredPrice>(relaxed = true) { every { canAfford(player) } returns true }
+        val events = RecordingEvents { true }
+
+        val status = BagUpgradeService(bag, events).buy(player, upgradeCosting(price))
+
+        assertEquals(BagUpgradeStatus.CANCELLED, status)
+        assertEquals(8, (events.fired.single() as TalismanBagUpgradeEvent).size)
+        assertEquals(2, store.bought)
+        verify(exactly = 0) { price.pay(any()) }
     }
 
     private fun upgradeCosting(price: ConfiguredPrice, max: Int = 27): BagUpgrade {

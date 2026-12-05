@@ -7,12 +7,15 @@ import com.willfp.talismans.bag.integration.BagSettings
 import com.willfp.talismans.bag.service.BagService
 import com.willfp.talismans.bag.service.BagUpgradeService
 import com.willfp.talismans.bag.service.ProfileBagStore
+import com.willfp.talismans.bag.service.TalismanBagService
 import com.willfp.talismans.bag.ui.BagMenu
 import com.willfp.talismans.bag.ui.BagUpgradeButton
+import com.willfp.talismans.bag.ui.TalismanMenusService
 import com.willfp.talismans.commands.CommandServices
 import com.willfp.talismans.commands.talismansCommand
 import com.willfp.talismans.core.api.TalismansServices
 import com.willfp.talismans.core.error.LoadReport
+import com.willfp.talismans.core.event.BukkitEventDispatcher
 import com.willfp.talismans.core.persistence.BagDataKeys
 import com.willfp.talismans.core.placeholders.PlaceholderRegistrar
 import com.willfp.talismans.core.registry.CategoryOptions
@@ -24,9 +27,11 @@ import com.willfp.talismans.talismans.integration.TalismanLoader
 import com.willfp.talismans.talismans.integration.TalismanSettings
 import com.willfp.talismans.talismans.integration.TalismanTag
 import com.willfp.talismans.talismans.service.ActiveTalismanService
+import com.willfp.talismans.talismans.service.PlayerTalismansService
 import com.willfp.talismans.talismans.service.Talisman
 import com.willfp.talismans.talismans.service.TalismanCatalogueService
 import com.willfp.talismans.talismans.service.TalismanItemStore
+import com.willfp.talismans.talismans.service.TalismanItemsService
 import com.willfp.talismans.talismans.service.TalismanService
 import com.willfp.talismans.talismans.ui.TalismanDisplay
 import org.bukkit.entity.Player
@@ -69,8 +74,15 @@ class TalismansPlugin : EcoPlugin() {
 
     private val bagSettings = BagSettings(this)
     private val bag = BagService(ProfileBagStore(BagDataKeys()), bagSettings, itemStore)
-    private val upgrades = BagUpgradeService(bag)
-    private val bagMenu = BagMenu(this, bagSettings, bag, itemStore, BagUpgradeButton(this, bag, upgrades))
+    private val upgrades = BagUpgradeService(bag, BukkitEventDispatcher)
+    private val bagMenu = BagMenu(
+        this,
+        bagSettings,
+        bag,
+        itemStore,
+        BagUpgradeButton(this, bag, upgrades),
+        BukkitEventDispatcher
+    )
 
     private val sources = PlayerItemSources(settings)
     private val active = ActiveTalismanService(
@@ -98,7 +110,13 @@ class TalismansPlugin : EcoPlugin() {
 
         server.servicesManager.register(
             TalismansApi::class.java,
-            TalismansServices(talismans = TalismanCatalogueService(talismans)),
+            TalismansServices(
+                talismans = TalismanCatalogueService(talismans),
+                items = TalismanItemsService(talismans, itemStore),
+                players = PlayerTalismansService(active, settings),
+                bags = TalismanBagService(bag, upgrades, bagSettings),
+                menus = TalismanMenusService(bagMenu)
+            ),
             this,
             ServicePriority.Normal
         )
@@ -146,7 +164,7 @@ class TalismansPlugin : EcoPlugin() {
 
     private fun unloadTalismans() {
         for (talisman in talismans.all()) {
-            talisman.item.recipe?.let { Recipes.unregister(it) }
+            talisman.item.craftingRecipe?.let { Recipes.unregister(it) }
         }
 
         itemStore.clearMaterials()

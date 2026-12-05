@@ -1,5 +1,7 @@
 package com.willfp.talismans.bag.integration
 
+import com.willfp.talismans.api.bag.BagOptions
+import com.willfp.talismans.api.bag.BagUpgradeOptions
 import com.willfp.talismans.bag.model.UNLIMITED_BAG_SIZE
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
@@ -32,6 +34,13 @@ class BagSettings(private val plugin: EcoPlugin) {
     fun upgrade(): BagUpgrade? = plugin.configYml.getSubsectionOrNull("bag.upgrade")
         ?.takeIf { it.getBool("enabled") }
         ?.let { BagUpgrade(it) }
+
+    fun options(): BagOptions = BagOptions(
+        title = title,
+        size = plugin.configYml.getInt("bag.size"),
+        closeButton = closeButton().isEnabled,
+        upgrade = upgrade()?.let { BagUpgradeOptions(maxSize = it.maxSize) }
+    )
 
     /** `bag.size`, or the highest `talismans.bagsize.<n>` permission when it is 0; unlimited with neither. */
     fun baseSize(player: Player): Int {
