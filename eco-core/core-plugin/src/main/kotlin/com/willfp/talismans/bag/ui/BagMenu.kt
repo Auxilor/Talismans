@@ -13,12 +13,12 @@ import org.bukkit.inventory.ItemStack
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.game.drop.DropQueue
 import wiki.ecohub.game.item.lookup.EmptyTestableItem
-import wiki.ecohub.modules.menus.SlotLocation
+import wiki.ecohub.modules.menus.helper.SlotLocation
 import wiki.ecohub.modules.menus.component.ConfigButton
-import wiki.ecohub.modules.menus.menu
+import wiki.ecohub.modules.menus.helper.menu
 import wiki.ecohub.modules.menus.menu.Menu
 import wiki.ecohub.modules.menus.menu.MenuBuilder
-import wiki.ecohub.modules.menus.slot
+import wiki.ecohub.modules.menus.helper.slot
 import wiki.ecohub.modules.menus.slot.ConfigSlot
 import java.util.concurrent.ConcurrentHashMap
 

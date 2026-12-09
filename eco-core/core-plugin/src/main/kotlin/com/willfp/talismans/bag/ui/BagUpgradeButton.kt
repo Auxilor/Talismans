@@ -7,8 +7,8 @@ import com.willfp.talismans.bag.service.BagUpgradeService
 import org.bukkit.entity.Player
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.modules.menus.menu.MenuBuilder
-import wiki.ecohub.modules.menus.onLeftClick
-import wiki.ecohub.modules.menus.slot
+import wiki.ecohub.modules.menus.helper.onLeftClick
+import wiki.ecohub.modules.menus.helper.slot
 
 /** The bag's upgrade button, which buys one more bag slot. */
 class BagUpgradeButton(

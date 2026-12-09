@@ -4,9 +4,9 @@ import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.config.Config
 import wiki.ecohub.core.price.ConfiguredPrice
-import wiki.ecohub.modules.menus.SlotLocation
-import wiki.ecohub.modules.menus.getConfigItem
-import wiki.ecohub.modules.menus.getSlotLocations
+import wiki.ecohub.modules.menus.helper.SlotLocation
+import wiki.ecohub.modules.menus.helper.getConfigItem
+import wiki.ecohub.modules.menus.helper.getSlotLocations
 import wiki.ecohub.ui.placeholder.type.StaticPlaceholder
 import wiki.ecohub.ui.text.formatEco
 

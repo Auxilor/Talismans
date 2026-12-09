@@ -7,11 +7,11 @@ import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.core.platform.highestNumericalPermission
 import wiki.ecohub.core.plugin.EcoPlugin
-import wiki.ecohub.modules.menus.SlotLocation
+import wiki.ecohub.modules.menus.helper.SlotLocation
 import wiki.ecohub.modules.menus.component.ConfigButton
 import wiki.ecohub.modules.menus.component.closeButton
-import wiki.ecohub.modules.menus.getConfigItem
-import wiki.ecohub.modules.menus.getSlotLocations
+import wiki.ecohub.modules.menus.helper.getConfigItem
+import wiki.ecohub.modules.menus.helper.getSlotLocations
 import wiki.ecohub.modules.menus.slot.ConfigSlot
 
 /** The `bag` section of `config.yml`. */
