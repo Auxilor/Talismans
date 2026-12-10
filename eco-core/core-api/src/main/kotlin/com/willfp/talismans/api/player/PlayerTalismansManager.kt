@@ -7,6 +7,7 @@ import java.util.function.Function
 
 /** The talismans players have active, and where they are read from. */
 interface PlayerTalismansManager {
+    /** The `config.yml` settings for where talismans are read from and which count. */
     fun getOptions(): TalismanOptions
 
     /** The talismans that give [player] their effects: one per talisman, up to their limit. */

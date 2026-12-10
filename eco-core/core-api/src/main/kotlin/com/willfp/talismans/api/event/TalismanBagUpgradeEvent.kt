@@ -12,6 +12,7 @@ import org.bukkit.event.player.PlayerEvent
  */
 class TalismanBagUpgradeEvent(
     player: Player,
+    /** The bag size after the slot is bought. */
     val size: Int
 ) : PlayerEvent(player), Cancellable {
     private var cancelled = false
@@ -24,7 +25,9 @@ class TalismanBagUpgradeEvent(
 
     override fun getHandlers(): HandlerList = handlerList
 
+    /** Holds the handler list. */
     companion object {
+        /** The handlers listening for this event. */
         @JvmStatic
         val handlerList = HandlerList()
     }

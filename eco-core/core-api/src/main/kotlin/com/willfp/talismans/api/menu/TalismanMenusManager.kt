@@ -2,6 +2,7 @@ package com.willfp.talismans.api.menu
 
 import org.bukkit.entity.Player
 
+/** Opens the talisman menus for players. */
 interface TalismanMenusManager {
     /**
      * Opens [player]'s talisman bag, as `/talismans bag` does: fires `TalismanBagOpenEvent`.

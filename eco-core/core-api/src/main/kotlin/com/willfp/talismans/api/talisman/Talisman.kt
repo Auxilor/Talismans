@@ -4,6 +4,7 @@ import org.bukkit.inventory.ItemStack
 
 /** A talisman loaded from `talismans/<id>.yml`. */
 interface Talisman {
+    /** The ID, taken from the file name. */
     val id: String
 
     /** `name`, unformatted: the talisman item's name. */

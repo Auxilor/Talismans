@@ -24,7 +24,14 @@ interface TalismansApi {
     /** Opening the talisman bag: `/talismans bag`. */
     val menus: TalismanMenusManager
 
+    /** Looks up the registered API. */
     companion object {
+        /**
+         * Gets the API from Bukkit's services manager.
+         *
+         * @return The API.
+         * @throws IllegalStateException When Talismans is not enabled.
+         */
         @JvmStatic
         fun get(): TalismansApi =
             Bukkit.getServicesManager().load(TalismansApi::class.java) ?: error("Talismans is not enabled")

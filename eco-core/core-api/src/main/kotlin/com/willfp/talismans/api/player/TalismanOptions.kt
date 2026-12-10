@@ -2,6 +2,7 @@ package com.willfp.talismans.api.player
 
 /** The `config.yml` settings for where talismans are read from and which count. */
 data class TalismanOptions(
+    /** The places talismans are read from. */
     val sources: TalismanSources,
     /** `top-level-only`: of a talisman and its lower levels, only the highest counts. */
     val topLevelOnly: Boolean,

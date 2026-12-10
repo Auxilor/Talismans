@@ -6,6 +6,7 @@ import org.bukkit.inventory.ItemStack
 
 /** Players' talisman bags: their size, bought slots and saved talismans. */
 interface TalismanBagManager {
+    /** The `bag` settings from `config.yml`. */
     fun getOptions(): BagOptions
 
     /** The bag slots [player] can use: `bag.size` or their `talismans.bagsize.<n>` permission, plus bought slots. */
