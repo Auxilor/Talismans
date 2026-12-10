@@ -24,7 +24,6 @@ messages:
   needs-talisman: "&cУкажи талисман"
   invalid-talisman: "&cНеверный талисман!"
   invalid-amount: "&cНеверное количество!"
-  invalid-level: "&cТакого уровня не существует!"
   give-success: "&a%talisman%&r выдан игроку &a%recipient%"
   needs-action: "&cУкажи add, set или remove"
   bagslots-success: "Купленные слоты сумки игрока &a%player%&r установлены на &a%slots%"

@@ -24,7 +24,6 @@ messages:
   needs-talisman: "&c你必须指定一个护符"
   invalid-talisman: "&c无效的护符！"
   invalid-amount: "&c无效的数量！"
-  invalid-level: "&c该等级不存在！"
   give-success: "已将 &a%talisman%&r 给予 &a%recipient%"
   needs-action: "&c你必须指定 add、set 或 remove"
   bagslots-success: "已将 &a%player%&r 购买的背包格数设为 &a%slots%"

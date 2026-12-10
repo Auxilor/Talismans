@@ -24,7 +24,6 @@ messages:
   needs-talisman: "&cBir tılsım belirtmelisin"
   invalid-talisman: "&cGeçersiz tılsım!"
   invalid-amount: "&cGeçersiz miktar!"
-  invalid-level: "&cBu seviye mevcut değil!"
   give-success: "&a%talisman%&r verildi: &a%recipient%"
   needs-action: "&cadd, set veya remove belirtmelisin"
   bagslots-success: "&a%player%&r adlı oyuncunun satın aldığı çanta yuvaları ayarlandı: &a%slots%"

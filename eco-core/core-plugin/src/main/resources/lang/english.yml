@@ -24,7 +24,6 @@ messages:
   needs-talisman: "&cYou must specify a talisman"
   invalid-talisman: "&cInvalid talisman!"
   invalid-amount: "&cInvalid amount!"
-  invalid-level: "&cLevel doesn't exist!"
   give-success: "Gave &a%talisman%&r to &a%recipient%"
   needs-action: "&cYou must specify add, set or remove"
   bagslots-success: "Set &a%player%&r's bought bag slots to &a%slots%"

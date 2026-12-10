@@ -24,7 +24,6 @@ messages:
   needs-talisman: "&cDebes indicar un talismán"
   invalid-talisman: "&c¡Talismán no válido!"
   invalid-amount: "&c¡Cantidad no válida!"
-  invalid-level: "&c¡Ese nivel no existe!"
   give-success: "Has dado &a%talisman%&r a &a%recipient%"
   needs-action: "&cDebes indicar add, set o remove"
   bagslots-success: "Espacios de bolsa comprados de &a%player%&r fijados en &a%slots%"
