@@ -8,51 +8,80 @@ The plugin's main settings live in `/plugins/Talismans/config.yml`. Edit the fil
 ## Default config.yml
 
 ```yaml
+#
+# Talismans
+# by Auxilor
+#
+
 crafting:
-  discover: true # Automatically add talisman recipes to players' recipe books
+  discover: true # If players should automatically have recipes added to their crafting table.
 
-read-inventory: true # Check a player's inventory for active talismans
-read-enderchest: true # Check a player's ender chest for active talismans
-read-shulkerboxes: true # Check a player's shulker boxes for active talismans
-top-level-only: true # Only the highest level of any talisman counts as active
+read-inventory: true # If a player's inventory should be checked for talismans
+read-enderchest: true # If a player's ender chest should be checked for talismans
+read-shulkerboxes: true # If a player's shulker boxes should be checked for talismans
+top-level-only: true # If only the top level of any given talisman should be activated
+talisman-limit: 54  # Set to 0 to use permission-based limits instead
 
-offhand-only: false # Require talismans to be in the offhand to work
-prevent-talisman-shulker-place: false # Stop players placing shulker boxes that hold talismans
+offhand-only: false # If talismans or shulkers of talismans need to be in the offhand to work
+prevent-talisman-shulker-place: false # If shulker boxes holding talismans should not be placeable
 
 bag:
-  title: "Talisman Bag" # Title shown at the top of the talisman bag menu
-  blocked-item: black_stained_glass_pane name:"&cYour talisman bag is not big enough!" # Filler shown in slots the player's bag size has not unlocked
-  blocked-item-lore: [ ] # Lore lines for the blocked item. Optional
-  size: 0 # Starting bag size for everyone. Set to 0 to use bag-size permissions.
+  title: "Talisman Bag"
+  blocked-item:
+    item: black_stained_glass_pane
+    name: "&cYour talisman bag is not big enough!"
+    lore: [ ]
+  size: 0 # Set to 0 to use permission-based bag size instead
 
-  close: # A close button. Optional.
+  # A close button. Bag slots move around it, so the bag keeps its full size.
+  # Buttons and custom slots only show when the bag has enough rows to reach them.
+  close:
     enabled: false
-    item: barrier name:"&cClose"
+    item: barrier
+    name: "&cClose"
     location:
       row: 6
       column: 5
 
-  upgrade: # A button that buys one more bag slot. Optional.
+  # A button that buys one more bag slot. It stays off unless enabled.
+  # Bought slots add to the size from size or the bag-size permissions. An unlimited bag cannot buy slots.
+  # The bag always opens with enough rows to show this button.
+  upgrade:
     enabled: false
-    item: emerald name:"&aBuy a bag slot"
+    item: emerald
+    name: "&aBuy a bag slot"
     lore:
       - ""
       - "&fSize: &a%size%&f/&a%max_size%"
       - "&fPrice: %price%"
       - ""
       - "&eClick to buy!"
-    max-item: barrier name:"&cYour bag is at its largest size" # Shown when the bag cannot grow any more.
-    max-lore: [ ]
+    # The item shown when the bag is at its largest size.
+    max-item:
+      item: barrier
+      name: "&cYour bag is at its largest size"
+      lore: [ ]
     location:
       row: 1
       column: 9
-    max-size: 27 # The largest size a player can buy up to.
-    price: # The price of one slot. %slot% is the size the bag will have after buying.
+    # The largest size a player can buy up to. The bag shows at most 54 slots, minus buttons.
+    max-size: 27
+    # The price of one slot. %slot% is the size the bag will have after buying.
+    price:
       value: "%slot% * 1000"
       type: coins
       display: "&a$%value%"
 
-  custom-slots: [ ] # Extra items such as a back button or decorations. Optional.
+  # Extra items in the bag, such as a back button or decorations. Bag slots move around them.
+  # Each one takes item, name, lore, a location (or a locations list) and click commands, for example:
+  # - item: arrow
+  #   name: "&fBack"
+  #   location:
+  #     row: 6
+  #     column: 1
+  #   left-click:
+  #     - "menu open main"
+  custom-slots: [ ]
 ```
 
 ## Bag size
@@ -86,25 +115,28 @@ To unlock slots through quests, levels or other plugins instead of a price, run 
 
 ## Bag buttons and custom slots
 
-The bag can hold a close button and any number of custom slots, so it can match your other menus. Each custom slot takes an `item`, optional `lore`, a `location` (or a `locations` list to fill several slots with the same item), and click commands such as `left-click`.
+The bag can hold a close button and any number of custom slots, so it can match your other menus. Each custom slot takes an `item`, a `name`, optional `lore`, a `location` (or a `locations` list to fill several slots with the same item), and click commands such as `left-click`.
 
 ```yaml
 bag:
   close:
     enabled: true
-    item: barrier name:"&cClose"
+    item: barrier
+    name: "&cClose"
     location:
       row: 6
       column: 5
 
   custom-slots:
-    - item: arrow name:"&fBack"
+    - item: arrow
+      name: "&fBack"
       location:
         row: 6
         column: 1
       left-click:
         - "menu open main" # Runs as the player. Prefix with console: to run from the console.
-    - item: gray_stained_glass_pane name:" "
+    - item: gray_stained_glass_pane
+      name: " "
       locations:
         - row: 6
           column: 2

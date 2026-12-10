@@ -1,0 +1,51 @@
+# Brazilian Portuguese text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&6&lTalismans&r &8» &r"
+  no-permission: "&cVocê não tem permissão para fazer isso!"
+  not-player: "&cEste comando só pode ser usado por um jogador"
+  invalid-command: "&cSubcomando desconhecido!"
+  reloaded: "Recarregado em %time%ms! %count% talismãs carregados."
+
+  needs-player: "&cVocê precisa informar um jogador"
+  invalid-player: "&cJogador inválido!"
+  needs-talisman: "&cVocê precisa informar um talismã"
+  invalid-talisman: "&cTalismã inválido!"
+  invalid-amount: "&cQuantidade inválida!"
+  give-success: "&a%talisman%&r entregue a &a%recipient%"
+  needs-action: "&cVocê precisa informar add, set ou remove"
+  bagslots-success: "Espaços de bolsa comprados de &a%player%&r definidos para &a%slots%"
+  bag-upgrade-success: "Sua bolsa de talismãs agora tem &a%size%&r espaços!"
+  bag-upgrade-cannot-afford: "&cVocê não pode pagar por isso! Custa %price%&c."
+  bag-upgrade-max: "&cSua bolsa de talismãs já está no tamanho máximo!"
+
+configs:
+  config:
+    bag:
+      title: "Bolsa de Talismãs"
+      blocked-item:
+        name: "&cSua bolsa de talismãs não é grande o suficiente!"
+      close:
+        name: "&cFechar"
+      upgrade:
+        name: "&aComprar um espaço"
+        lore:
+          - ""
+          - "&fTamanho: &a%size%&f/&a%max_size%"
+          - "&fPreço: %price%"
+          - ""
+          - "&eClique para comprar!"
+        max-item:
+          name: "&cSua bolsa está no tamanho máximo"
