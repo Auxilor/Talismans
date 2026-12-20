@@ -9,20 +9,21 @@ The plugin's main settings live in `/plugins/Talismans/config.yml`. Edit the fil
 
 ```yaml
 crafting:
-  discover: true # Automatically add talisman recipes to players' recipe books
+  discover: true # Automatically add talisman recipes to players' recipe books.
 
-read-inventory: true # Check a player's inventory for active talismans
-read-enderchest: true # Check a player's ender chest for active talismans
-read-shulkerboxes: true # Check a player's shulker boxes for active talismans
-top-level-only: true # Only the highest level of any talisman counts as active
+read-inventory: true # Check a player's inventory for active talismans.
+read-enderchest: true # Check a player's ender chest for active talismans.
+read-shulkerboxes: true # Check a player's shulker boxes for active talismans.
+top-level-only: true # Only the highest level of any talisman counts as active.
+talisman-limit: 54 # The most talismans that can be active at once. Set to 0 to use the talismans.limit.<amount> permission instead.
 
-offhand-only: false # Require talismans to be in the offhand to work
-prevent-talisman-shulker-place: false # Stop players placing shulker boxes that hold talismans
+offhand-only: false # Require talismans to be in the offhand to work.
+prevent-talisman-shulker-place: false # Stop players placing shulker boxes that hold talismans.
 
 bag:
-  title: "Talisman Bag" # Title shown at the top of the talisman bag menu
-  blocked-item: black_stained_glass_pane name:"&cYour talisman bag is not big enough!" # Filler shown in slots the player's bag size has not unlocked
-  blocked-item-lore: [ ] # Lore lines for the blocked item. Optional
+  title: "Talisman Bag" # Title shown at the top of the talisman bag menu.
+  blocked-item: black_stained_glass_pane name:"&cYour talisman bag is not big enough!" # Filler shown in slots the player's bag size has not unlocked.
+  blocked-item-lore: [ ] # Lore lines for the blocked item. Optional.
   size: 0 # Starting bag size for everyone. Set to 0 to use bag-size permissions.
 
   close: # A close button. Optional.
