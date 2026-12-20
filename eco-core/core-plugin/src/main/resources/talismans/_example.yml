@@ -7,7 +7,7 @@
 name: "&aExample Talisman I"
 description:
   - "&8Deal 10% more damage with bows"
-higherLevelOf: [] # If the Talisman is higher level of another Talisman - Useful for only having the highest level Talisman active
+higherLevelOf: archery_1 # (Optional) The one Talisman this is a higher level of - Useful for only having the highest level Talisman active
 item: "player_head texture:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDBmOGRmYTVlZmM3NTYzMGNlMGRmNDBhNDliOGY1OWJjMjIyMTRkZTk3ZTNmYjQ0YjNjNTZlOGE5YzhhNTZiNiJ9fX0="
 craftable: true # If the talisman is craftable
 recipe-permission: talismans.craft.archery_1 # (Optional) The permission required to craft this talisman
