@@ -167,7 +167,7 @@ class BagMenu(
 
     private fun reopen(player: Player) {
         player.closeInventory()
-        plugin.scheduler.on(player).runLater(1) {
+        plugin.scheduler.onEntity(player).runLater(1) {
             if (player.isOnline) {
                 open(player)
             }

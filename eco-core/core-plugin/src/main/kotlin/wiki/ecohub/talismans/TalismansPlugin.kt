@@ -47,7 +47,7 @@ import wiki.ecohub.game.item.Items
 import wiki.ecohub.modules.recipe.crafting.Recipes
 import wiki.ecohub.provider.metrics.EcoMetricsChart
 import wiki.ecohub.rules.holder.registerSpecificHolderProvider
-import wiki.ecohub.rules.holder.registerSpecificRefreshFunction
+import wiki.ecohub.rules.holder.registerTypedRefreshFunction
 import wiki.ecohub.ui.display.DisplayModule
 
 private fun chartValue(enabled: Boolean): String = if (enabled) "enabled" else "disabled"
@@ -104,7 +104,7 @@ class TalismansPlugin : EcoPlugin() {
         libreforge.registerSlotTypes()
 
         registerSpecificHolderProvider<Player> { active.holdersOn(it) }
-        registerSpecificRefreshFunction<Player> { active.clearCache(it) }
+        registerTypedRefreshFunction<Player> { active.clearCache(it) }
 
         preventPlacing(EventPriority.LOW) { itemStore.blocksPlacing(it, settings.preventsShulkerPlace) }
 
