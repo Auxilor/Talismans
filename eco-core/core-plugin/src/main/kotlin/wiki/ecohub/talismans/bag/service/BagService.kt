@@ -42,23 +42,32 @@ class BagService(
     /** Everything saved in [player]'s bag, in slot order, for the opening menu. */
     fun contents(player: OfflinePlayer): List<ItemStack> = store.legacyItems(player) + store.items(player)
 
-    /** The talismans in [player]'s bag, read once and then kept until they leave or the open bag changes. */
+    /**
+     * The talismans in the slots [player] can use, read once and then kept until they leave or the open bag
+     * changes.
+     */
     fun talismansOf(player: Player): List<ItemStack> = savedTalismans.computeIfAbsent(player.uniqueId) { _ ->
-        (store.legacyItems(player) + store.items(player)).filter { itemStore.talismanOf(it) != null }
+        contents(player).take(size(player)).filter { itemStore.talismanOf(it) != null }
     }
 
-    /** Saves the talismans among [items] while the bag is open, when they changed since the last save. */
-    fun saveOpen(player: Player, items: List<ItemStack>) {
+    /**
+     * Saves the talismans among [items] while the bag is open, when they changed since the last save, and
+     * the [hidden] items the bag is too small to show.
+     */
+    fun saveOpen(player: Player, items: List<ItemStack>, hidden: List<ItemStack> = emptyList()) {
         val talismans = items.filter { itemStore.talismanOf(it) != null }
 
         if (savedTalismans.put(player.uniqueId, talismans) != talismans) {
-            store.saveItems(player, talismans)
+            store.saveItems(player, talismans + hidden)
         }
     }
 
-    /** Saves the talismans among [items] as the bag closes, and empties the old lookup string save. */
-    fun saveClosed(player: Player, items: List<ItemStack>) {
-        store.saveItems(player, items.filter { itemStore.talismanOf(it) != null })
+    /**
+     * Saves the talismans among [items] and the [hidden] items as the bag closes, and empties the old lookup
+     * string save.
+     */
+    fun saveClosed(player: Player, items: List<ItemStack>, hidden: List<ItemStack> = emptyList()) {
+        store.saveItems(player, items.filter { itemStore.talismanOf(it) != null } + hidden)
         store.clearLegacyItems(player)
     }
 

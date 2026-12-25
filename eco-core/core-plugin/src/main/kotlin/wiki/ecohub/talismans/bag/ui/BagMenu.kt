@@ -39,6 +39,9 @@ private class MenuState<T : Any>(
 private val Menu.talismanBag
     get() = MenuState<List<ItemStack>>(this, "talisman_bag", emptyList())
 
+private val Menu.hiddenItems
+    get() = MenuState<List<ItemStack>>(this, "talisman_bag_hidden", emptyList())
+
 private val Menu.talismanBagLoaded
     get() = MenuState(this, "talisman_bag_loaded", false)
 
@@ -93,7 +96,7 @@ class BagMenu(
                 addCustomSlots(rows, customSlots)
                 addCloseButton(rows, close)
                 upgrade?.let { upgradeButton.addTo(this, rows, it, ::reopen) }
-                saveWith(blockedItem)
+                saveWith(blockedItem, slotCount = bagLocations.size)
             }
         }
 
@@ -137,15 +140,17 @@ class BagMenu(
         }
     }
 
-    private fun MenuBuilder.saveWith(blockedItem: ItemStack) {
+    private fun MenuBuilder.saveWith(blockedItem: ItemStack, slotCount: Int) {
         onOpen { player, menu ->
-            menu.talismanBag[player] = bag.contents(player)
+            val contents = bag.contents(player)
+            menu.talismanBag[player] = contents
+            menu.hiddenItems[player] = contents.drop(minOf(a = bag.size(player), b = slotCount))
             menu.talismanBagLoaded[player] = true
         }
 
         onRender { player, menu ->
             if (menu.talismanBagLoaded[player]) {
-                bag.saveOpen(player, menu.getCaptiveItems(player))
+                bag.saveOpen(player, items = menu.getCaptiveItems(player), hidden = menu.hiddenItems[player])
             }
         }
 
@@ -154,7 +159,7 @@ class BagMenu(
             val items = menu.getCaptiveItems(player).filterNot { emptyItem.matches(it) }
 
             if (menu.talismanBagLoaded[player]) {
-                bag.saveClosed(player, items)
+                bag.saveClosed(player, items = items, hidden = menu.hiddenItems[player])
             }
 
             DropQueue(player)

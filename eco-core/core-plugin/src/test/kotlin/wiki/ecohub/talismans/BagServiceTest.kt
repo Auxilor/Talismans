@@ -79,6 +79,24 @@ class BagServiceTest {
     }
 
     @Test
+    fun `hidden items stay saved`() {
+        val hidden = fakeItem()
+
+        bag.saveOpen(player, items = listOf(talismanItem), hidden = listOf(hidden))
+        bag.saveClosed(player, items = listOf(talismanItem), hidden = listOf(hidden))
+
+        assertEquals(List(2) { listOf(talismanItem, hidden) }, store.saves)
+        assertEquals(listOf(talismanItem), bag.talismansOf(player))
+    }
+
+    @Test
+    fun `hidden items do not count`() {
+        store.saved = List(9) { talismanItem }
+
+        assertEquals(7, bag.talismansOf(player).size)
+    }
+
+    @Test
     fun `forget reads again`() {
         bag.talismansOf(player)
         store.saved = listOf(talismanItem)
