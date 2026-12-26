@@ -17,15 +17,18 @@ prevent-talisman-shulker-place: false # If shulker boxes holding talismans shoul
 
 bag:
   title: "Talisman Bag"
-  blocked-item: black_stained_glass_pane name:"&cYour talisman bag is not big enough!"
-  blocked-item-lore: [ ]
+  blocked-item:
+    item: black_stained_glass_pane
+    name: "&cYour talisman bag is not big enough!"
+    lore: [ ]
   size: 0 # Set to 0 to use permission-based bag size instead
 
   # A close button. Bag slots move around it, so the bag keeps its full size.
   # Buttons and custom slots only show when the bag has enough rows to reach them.
   close:
     enabled: false
-    item: barrier name:"&cClose"
+    item: barrier
+    name: "&cClose"
     location:
       row: 6
       column: 5
@@ -35,7 +38,8 @@ bag:
   # The bag always opens with enough rows to show this button.
   upgrade:
     enabled: false
-    item: emerald name:"&aBuy a bag slot"
+    item: emerald
+    name: "&aBuy a bag slot"
     lore:
       - ""
       - "&fSize: &a%size%&f/&a%max_size%"
@@ -43,8 +47,10 @@ bag:
       - ""
       - "&eClick to buy!"
     # The item shown when the bag is at its largest size.
-    max-item: barrier name:"&cYour bag is at its largest size"
-    max-lore: [ ]
+    max-item:
+      item: barrier
+      name: "&cYour bag is at its largest size"
+      lore: [ ]
     location:
       row: 1
       column: 9
@@ -57,8 +63,9 @@ bag:
       display: "&a$%value%"
 
   # Extra items in the bag, such as a back button or decorations. Bag slots move around them.
-  # Each one takes item, lore, a location (or a locations list) and click commands, for example:
-  # - item: arrow name:"&fBack"
+  # Each one takes item, name, lore, a location (or a locations list) and click commands, for example:
+  # - item: arrow
+  #   name: "&fBack"
   #   location:
   #     row: 6
   #     column: 1
