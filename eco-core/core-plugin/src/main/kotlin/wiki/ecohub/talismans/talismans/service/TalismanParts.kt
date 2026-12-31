@@ -29,7 +29,7 @@ class TalismanEffects(
     val conditions: ConditionList
 )
 
-/** One talisman as a libreforge holder. */
+/** One talisman as a holder. */
 class TalismanHolder(
     val talisman: Talisman,
     effects: TalismanEffects
