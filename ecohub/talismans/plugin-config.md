@@ -91,7 +91,7 @@ Slots a player buys, or that `/talismans bagslots` gives them, are added on top 
 
 ## Selling bag slots
 
-Turn on `upgrade` to put a buy button in the bag. Each click buys one slot for the configured price, until the bag reaches `max-size`. The price takes any [price type](https://hub.auxilor.io/wiki/eco/the-price-lookup-system), and `%slot%` lets it rise with each slot: `"%slot% * 1000"` costs 2000 for the second slot and 10000 for the tenth.
+Turn on `upgrade` to put a buy button in the bag. Each click buys one slot for the configured price, until the bag reaches `max-size`. The price takes any [price type](https://ecohub.wiki/wiki/eco/the-price-lookup-system), and `%slot%` lets it rise with each slot: `"%slot% * 1000"` costs 2000 for the second slot and 10000 for the tenth.
 
 To give every player 1 free slot and sell the rest, set `size: 1` and turn on `upgrade`.
 
