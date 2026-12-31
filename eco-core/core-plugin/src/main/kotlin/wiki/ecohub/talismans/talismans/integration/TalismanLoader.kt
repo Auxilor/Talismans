@@ -1,5 +1,6 @@
 package wiki.ecohub.talismans.talismans.integration
 
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.talismans.api.talisman.TalismanRecipe
 import wiki.ecohub.talismans.core.error.LoadContext
 import wiki.ecohub.talismans.core.persistence.TalismanKeys
@@ -45,6 +46,7 @@ class TalismanLoader(
             .writeMetaKey(TalismanKeys.talisman, PersistentDataType.STRING, id)
             .build()
 
+        @LookupKey("talismans:<id>")
         CustomItem(TalismanKeys.holder(id), { itemStore().talismanOf(it)?.id == id }, item.clone()).register()
 
         return Talisman(
