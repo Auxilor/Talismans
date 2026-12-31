@@ -1,7 +1,5 @@
-package wiki.ecohub.talismans.libreforge
+package wiki.ecohub.talismans.effectssystem
 
-import wiki.ecohub.talismans.talismans.service.ActiveTalismanService
-import wiki.ecohub.talismans.talismans.service.TalismanHolder
 import org.bukkit.entity.Player
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
@@ -11,6 +9,8 @@ import wiki.ecohub.rules.condition.Condition
 import wiki.ecohub.rules.holder.Dispatcher
 import wiki.ecohub.rules.holder.ProvidedHolder
 import wiki.ecohub.rules.holder.get
+import wiki.ecohub.talismans.talismans.service.ActiveTalismanService
+import wiki.ecohub.talismans.talismans.service.TalismanHolder
 import wiki.ecohub.ui.text.containsIgnoreCase
 
 class ConditionHasTalisman(

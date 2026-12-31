@@ -13,7 +13,7 @@ class Talisman(
     val item: TalismanItem,
     effects: TalismanEffects
 ) : ApiTalisman {
-    /** The libreforge holder giving this talisman's effects to players carrying it. */
+    /** The effect holder giving this talisman's effects to players carrying it. */
     val holder = TalismanHolder(this, effects)
 
     override val itemLookup: String

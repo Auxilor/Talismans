@@ -9,7 +9,7 @@ Talismans are items that grant a player passive buffs while they sit in that pla
 ## What sets Talismans apart?
 
 - **Talisman bag.** A per-player bag holds talismans outside the main inventory, with its size set per player by permission. It is enabled by default, and you do not have to use it.
-- **Effects and conditions.** Every talisman runs on the shared libreforge effect system, so any effect, condition, filter, mutator, or trigger the framework supports works on a talisman.
+- **Effects and conditions.** Every talisman runs on the shared effects system, so any effect, condition, filter, mutator, or trigger the framework supports works on a talisman.
 - **Leveling.** Mark one talisman as a higher level of another so only the strongest level a player holds stays active.
 
 <hr/>

@@ -1,5 +1,19 @@
 package wiki.ecohub.talismans
 
+import org.bukkit.entity.Player
+import org.bukkit.event.EventPriority
+import org.bukkit.event.Listener
+import org.bukkit.plugin.ServicePriority
+import wiki.ecohub.config.LegacyLocation
+import wiki.ecohub.config.category.NativeConfigCategory
+import wiki.ecohub.core.command.EcoCommand
+import wiki.ecohub.core.plugin.EcoPlugin
+import wiki.ecohub.game.block.guard.preventPlacing
+import wiki.ecohub.game.item.Items
+import wiki.ecohub.modules.recipe.crafting.Recipes
+import wiki.ecohub.provider.metrics.EcoMetricsChart
+import wiki.ecohub.rules.holder.registerSpecificHolderProvider
+import wiki.ecohub.rules.holder.registerTypedRefreshFunction
 import wiki.ecohub.talismans.api.TalismansApi
 import wiki.ecohub.talismans.bag.integration.BagPlaceholders
 import wiki.ecohub.talismans.bag.integration.BagQuitListener
@@ -20,7 +34,7 @@ import wiki.ecohub.talismans.core.persistence.BagDataKeys
 import wiki.ecohub.talismans.core.placeholders.PlaceholderRegistrar
 import wiki.ecohub.talismans.core.registry.CategoryOptions
 import wiki.ecohub.talismans.core.registry.ConfigDrivenRegistry
-import wiki.ecohub.talismans.libreforge.LibreforgeRegistrations
+import wiki.ecohub.talismans.effectssystem.EffectsSystemRegistrations
 import wiki.ecohub.talismans.talismans.integration.HigherLevelCycles
 import wiki.ecohub.talismans.talismans.integration.PlayerItemSources
 import wiki.ecohub.talismans.talismans.integration.TalismanLoader
@@ -34,20 +48,6 @@ import wiki.ecohub.talismans.talismans.service.TalismanItemStore
 import wiki.ecohub.talismans.talismans.service.TalismanItemsService
 import wiki.ecohub.talismans.talismans.service.TalismanService
 import wiki.ecohub.talismans.talismans.ui.TalismanDisplay
-import org.bukkit.entity.Player
-import org.bukkit.event.EventPriority
-import org.bukkit.event.Listener
-import org.bukkit.plugin.ServicePriority
-import wiki.ecohub.config.LegacyLocation
-import wiki.ecohub.config.category.NativeConfigCategory
-import wiki.ecohub.core.command.EcoCommand
-import wiki.ecohub.core.plugin.EcoPlugin
-import wiki.ecohub.game.block.guard.preventPlacing
-import wiki.ecohub.game.item.Items
-import wiki.ecohub.modules.recipe.crafting.Recipes
-import wiki.ecohub.provider.metrics.EcoMetricsChart
-import wiki.ecohub.rules.holder.registerSpecificHolderProvider
-import wiki.ecohub.rules.holder.registerTypedRefreshFunction
 import wiki.ecohub.ui.display.DisplayModule
 
 private fun chartValue(enabled: Boolean): String = if (enabled) "enabled" else "disabled"
@@ -92,16 +92,16 @@ class TalismansPlugin : EcoPlugin() {
         listOf(bag::talismansOf, sources::inventory, sources::enderChest)
     )
 
-    private val libreforge = LibreforgeRegistrations(active)
+    private val effectsSystem = EffectsSystemRegistrations(active)
     private val placeholderRegistrar = PlaceholderRegistrar(this)
 
     override fun handleLoad() {
         Items.registerTag(TalismanTag(this, talismans, itemStore))
-        libreforge.registerConditions()
+        effectsSystem.registerConditions()
     }
 
     override fun handleEnable() {
-        libreforge.registerSlotTypes()
+        effectsSystem.registerSlotTypes()
 
         registerSpecificHolderProvider<Player> { active.holdersOn(it) }
         registerTypedRefreshFunction<Player> { active.clearCache(it) }
