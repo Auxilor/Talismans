@@ -1,9 +1,5 @@
-environment:
-  - name: libreforge version
-    value: ${libreforgeVersion}
-
 options:
-  resource-id: 611
+  ecohub-id: talismans
   bstats-id: 9865
   color: "&6"
   uses-reflective-reload: false
